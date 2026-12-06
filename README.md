@@ -63,6 +63,11 @@ A long-running archive of optimized algorithm solutions, reusable C++ templates,
 
 ## Publications
 
+- **Gradient Descenders at DialectSentEval 2026: A Comparative Study of Pretrained Arabic Transformers for Multi-Dialect Sentiment Analysis**<br>
+  Tran Phuoc Thanh Nhan, Trong Thanh Le, and Thìn Đặng Văn.<br>
+  Proceedings of The Fourth Arabic Natural Language Processing Conference: Shared Tasks, 2026.<br>
+  [Paper](https://aclanthology.org/2026.arabicnlp-sharedtasks.178/)
+
 - **Gradient Descenders at SemEval-2026 Task 9: Data-Centric Counterfactual Augmentation for Multi-Label Hate Speech Detection**  
   Tran Phuoc Thanh Nhan and Dang Van Thin.  
   Proceedings of the 20th International Workshop on Semantic Evaluation, 2026.  
