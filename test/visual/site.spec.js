@@ -19,7 +19,7 @@ for (const theme of ["light", "dark"]) {
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await stabilizeVisuals(page);
 
-      await expect(page).toHaveScreenshot(`${id}-${theme}.png`);
+      await expect(page).toHaveScreenshot(`${id}-${theme}.png`, { fullPage: true });
     });
   }
 }

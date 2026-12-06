@@ -12,7 +12,6 @@ module.exports = {
     timeout: 10000,
     toHaveScreenshot: {
       animations: "disabled",
-      fullPage: true,
       maxDiffPixelRatio: 0.02,
     },
   },
@@ -22,7 +21,7 @@ module.exports = {
     trace: "retain-on-failure",
   },
   webServer: {
-    command: 'bundle exec jekyll serve --host 127.0.0.1 --port 4000 --baseurl "" --quiet',
+    command: 'bundle exec jekyll serve --host 127.0.0.1 --port 4000 --baseurl "" --no-watch --quiet',
     cwd: repoRoot,
     url: siteURL,
     reuseExistingServer: !process.env.CI,

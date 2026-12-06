@@ -222,11 +222,14 @@ exclude:
   - lighthouse_results/
   - package.json
   - package-lock.json
+  - playwright-report/
   - purgecss.config.js
   - README.md
   - readme_preview/
   - gems/
   - migrations/
+  - test/
+  - test-results/
   - vendor
 keep_files:
   - CNAME
