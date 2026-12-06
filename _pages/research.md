@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 title: research
 permalink: /research/
 description: Research directions and selected work by Tran Phuoc Thanh Nhan in NLP, Generative AI, RAG, and Multi-Agent Systems.
@@ -8,64 +8,57 @@ nav_order: 2
 og_image: /assets/img/profile.jpg
 ---
 
----
+<div class="research-overview" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/research-overview.css' | relative_url | bust_file_cache }}">
 
-My research focuses on building practical and reliable AI systems at the intersection of **Natural Language Processing**, **Generative AI**, **Retrieval-Augmented Generation**, and **Multi-Agent Systems**. I turn research ideas into usable systems, reproducible experiments, and project outcomes.
+  <header class="research-overview__header">
+    <h1>Research</h1>
+    <p>I study retrieval, model adaptation, and agent coordination for applied NLP.</p>
+    <a href="{{ '/publications/' | relative_url }}">View publications</a>
+  </header>
 
-> **Research mission:** Build AI systems that are grounded in evidence, useful in practice, and transparent enough to evaluate and improve.
+  <section aria-labelledby="research-directions">
+    <h2 id="research-directions">Research directions</h2>
+    <div class="research-overview__directions">
+      <article>
+        <h3>Retrieval-Augmented Generation</h3>
+        <p>How can language models retrieve the right evidence and ground their answers in it?</p>
+        <p class="research-overview__methods">Hybrid search · Document grounding</p>
+        <a href="{{ '/blog/2026/rag-research-paper/' | relative_url }}">Read the RAG survey</a>
+      </article>
+      <article>
+        <h3>Multi-Agent AI Systems</h3>
+        <p>How can specialized agents divide work and coordinate on complex information requests?</p>
+        <p class="research-overview__methods">Task decomposition · Agent routing</p>
+        <a href="{{ '/projects/2_askuit/' | relative_url }}#technical-architecture">See the AskUIT architecture</a>
+      </article>
+      <article>
+        <h3>NLP and Generative AI Applications</h3>
+        <p>How can we adapt and evaluate language models for specific tasks and languages?</p>
+        <p class="research-overview__methods">LoRA fine-tuning · Task-level evaluation</p>
+        <a href="{{ '/publications/' | relative_url }}#nhan2026retrieval">Read the Medical QA paper</a>
+      </article>
+    </div>
+  </section>
 
-## Research snapshot
-
-| Focus areas | Methods | Outputs |
-| --- | --- | --- |
-| NLP, Generative AI, RAG, and Multi-Agent Systems | Retrieval, agent orchestration, LLM adaptation, and evaluation | Research papers, prototypes, open-source projects, and technical writing |
-
-## Research directions
-
-### Retrieval-Augmented Generation
-
-I study how retrieval can improve the factuality, controllability, and domain adaptation of large language models.
-
-**What I study:**
-
-- Hybrid search and document grounding
-- Query understanding and retrieval quality
-- Evaluation for academic and institutional question-answering systems
-
-**Related work:** [AskUIT AI Academic Assistant]({{ '/projects/' | relative_url }}), RAG survey notes, and academic support chatbots.
-
-### Multi-Agent AI Systems
-
-I explore how specialized agents can collaborate to solve information-seeking and reasoning tasks.
-
-**What I study:**
-
-- Task decomposition and agent routing
-- Tool use, verification, and orchestration
-- Reliable workflows for domain-specific AI assistants
-
-**Related work:** Multi-agent architectures for academic assistance and domain-specific AI workflows.
-
-### NLP and Generative AI Applications
-
-I work on applied NLP systems that combine text understanding, generation, retrieval, and evaluation for real-world use cases.
-
-**What I study:**
-
-- LLM fine-tuning and LoRA-based adaptation
-- Vietnamese and English NLP applications
-- Practical evaluation of generated content and AI system behavior
-
-**Related work:** [Publications]({{ '/publications/' | relative_url }}) and technical notes on RAG, LLMs, and AI system design.
-
-## Selected project outcomes
-
-- **AskUIT AI Academic Assistant** — a multi-agent RAG chatbot for academic support, recognized with an Encouragement Prize at SEApp 2025. See the [Projects]({{ '/projects/' | relative_url }}) page for more technical work.
-- **Competitive Programming Repository** — a long-running collection of optimized algorithmic solutions and reusable C++ templates.
-- **Research writing and surveys** — technical writing on RAG, LLMs, and AI system design. Browse the [Blog]({{ '/blog/' | relative_url }}) for research notes and reflections.
-
-## Explore more
-
-- [Publications]({{ '/publications/' | relative_url }}) — papers, preprints, and citation metadata.
-- [Projects]({{ '/projects/' | relative_url }}) — implementations, demos, repositories, and technical details.
-- [Blog]({{ '/blog/' | relative_url }}) — research notes, tutorials, and technical reflections.
+  <section aria-labelledby="selected-work">
+    <h2 id="selected-work">Selected work</h2>
+    <div class="research-overview__work">
+      <article>
+        <p class="research-overview__venue">MAPR 2026</p>
+        <h3><a href="{{ '/publications/' | relative_url }}#nhan2026retrieval">Vietnamese Medical Question Answering</a></h3>
+        <p>A study of retrieval-augmented fine-tuning and reasoning distillation for Vietnamese medical QA.</p>
+      </article>
+      <article>
+        <p class="research-overview__venue">SEApp 2025 · Encouragement Prize</p>
+        <h3><a href="{{ '/projects/2_askuit/' | relative_url }}">AskUIT AI Academic Assistant</a></h3>
+        <p>A multi-agent assistant that uses hybrid retrieval to help UIT students find academic information.</p>
+      </article>
+      <article>
+        <p class="research-overview__venue">SemEval 2026</p>
+        <h3><a href="{{ '/publications/' | relative_url }}#nhan-thin-2026-gradient">Multi-Label Hate Speech Detection</a></h3>
+        <p>A shared-task submission that uses counterfactual data augmentation to address class imbalance.</p>
+      </article>
+    </div>
+  </section>
+</div>

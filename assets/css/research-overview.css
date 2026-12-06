@@ -1,0 +1,94 @@
+.research-overview {
+  padding-bottom: 2rem;
+}
+
+.research-overview a {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+.research-overview a:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+.research-overview .research-overview__header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.research-overview .research-overview__header h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.14;
+}
+
+.research-overview .research-overview__header p {
+  max-width: 67ch;
+  margin: 0 0 0.7rem;
+  font-size: 1.0625rem;
+}
+
+.research-overview section {
+  margin-top: 1.75rem;
+}
+
+.research-overview h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.625rem;
+  font-weight: 500;
+}
+
+.research-overview h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.research-overview .research-overview__directions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.research-overview .research-overview__directions article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.45rem;
+}
+
+.research-overview .research-overview__directions p,
+.research-overview .research-overview__work p {
+  margin: 0;
+}
+
+.research-overview .research-overview__directions a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.research-overview .research-overview__methods,
+.research-overview .research-overview__venue {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.research-overview .research-overview__work article {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+@media (min-width: 900px) {
+  .research-overview .research-overview__directions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
