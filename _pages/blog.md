@@ -3,7 +3,7 @@ layout: default
 permalink: /blog/
 title: blog
 description: Blog posts on NLP, Generative AI, LLMs, RAG, and Multi-Agent Systems by Tran Phuoc Thanh Nhan.
-nav: true
+nav: false
 nav_order: 1
 og_image: /assets/img/profile.jpg
 pagination:
