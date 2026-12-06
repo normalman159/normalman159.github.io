@@ -1,8 +1,10 @@
 ---
 layout: post
+title: Paper Published at MAPR 2026
 date: 2026-09-18 10:00:00-0400
 inline: true
 related_posts: false
+home_summary: Research on retrieval-augmented fine-tuning and reasoning distillation for Vietnamese medical question answering was published at MAPR 2026.
 ---
 
 **Paper published at MAPR 2026:** *Retrieval-Augmented Fine-Tuning with Reasoning Distillation for Vietnamese Medical Question Answering* (with Huynh Nguyen Phu, Truong Quoc Truong, and Dang Van Thin).
