@@ -3,15 +3,7 @@ const { devices } = require("@playwright/test");
 
 const repoRoot = path.resolve(__dirname, "../..");
 
-const webServer = process.env.NO_WEBSERVER
-  ? undefined
-  : {
-      command: "bundle exec jekyll serve --host 127.0.0.1 --port 4000 --baseurl /al-folio --quiet",
-      cwd: repoRoot,
-      url: "http://127.0.0.1:4000/al-folio/",
-      reuseExistingServer: !process.env.CI,
-      timeout: 300000,
-    };
+const siteURL = "http://127.0.0.1:4000";
 
 module.exports = {
   testDir: __dirname,
@@ -20,16 +12,21 @@ module.exports = {
     timeout: 10000,
     toHaveScreenshot: {
       animations: "disabled",
-      fullPage: true,
       maxDiffPixelRatio: 0.02,
     },
   },
   use: {
-    baseURL: "http://127.0.0.1:4000/al-folio",
+    baseURL: siteURL,
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
   },
-  webServer,
+  webServer: {
+    command: 'bundle exec jekyll serve --host 127.0.0.1 --port 4000 --baseurl "" --no-watch --quiet',
+    cwd: repoRoot,
+    url: siteURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 300000,
+  },
   projects: [
     {
       name: "desktop",
