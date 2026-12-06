@@ -39,10 +39,9 @@ cv:
         start_date: 2025-11
         end_date: present
         highlights:
-          - "Conducting advanced Natural Language Processing (NLP) research under the supervision of Dr. Dang Van Thin, focusing on core domains including Transformer-based model fine-tuning, LLM fine-tuning via LoRA, Multi-agent systems, and RAG (Retrieval-Augmented Generation)."
-          - "Developing autonomous agentic workflows to solve complex NLP tasks, leveraging advanced frameworks to orchestrate collaboration, task delegation, and reasoning between multiple LLM agents."
-          - "Applying Parameter-Efficient Fine-Tuning and RAG pipelines to optimize large language models for domain-specific applications, significantly enhancing context-awareness and inference accuracy."
-          - "Authored, Co-authored, and published research papers in prestigious international NLP Shared Tasks (e.g., SemEval), achieving competitive rankings in Machine-Generated Text Detection and Hate Speech Classification."
+          - "Research NLP under the supervision of Dr. Dang Van Thin, with a focus on retrieval-augmented generation and multi-agent systems."
+          - "Fine-tune Transformer-based language models with LoRA and develop RAG pipelines and multi-agent workflows for domain-specific NLP tasks."
+          - "Co-author shared-task papers on machine-generated text detection and hate speech classification."
 
       - company: Google Developer Group on Campus - UIT
         position: Vice Head of Development Function & Head of AI Team
@@ -50,10 +49,9 @@ cv:
         start_date: 2025-08
         end_date: present
         highlights:
-          - "Lead the technical roadmap by organizing over 5 specialized knowledge-sharing sessions on Generative AI and AI Agentic workflows"
-          - "Mentor club members in product development, providing technical guidance and strategic ideation that resulted in high-quality projects for hackathon competitions."
-          - "Collaborate with the Executive Board to orchestrate core club operations, including end-to-end recruitment processes, large-scale bonding events, and community-building initiatives."
-          - "Facilitate a collaborative environment for developers to experiment with new technologies, bridging the gap between academic theory and practical software engineering."
+          - "Organize knowledge-sharing sessions on generative AI and agentic workflows, with more than five sessions to date."
+          - "Mentor members as they develop and prepare projects for hackathons."
+          - "Coordinate member recruitment and community events with the Executive Board."
 
       - company: Google Developer Group on Campus - UIT
         position: Member of Development Function
@@ -69,14 +67,11 @@ cv:
         location: "https://github.com/eiyuumiru/AskUIT"
         start_date: 2025-09
         end_date: 2025-12
-        summary: "Keywords: LangChain, LangGraph, Qdrant, FastAPI, Groq, LiteLLM"
+        summary: "An AI assistant that helps UIT students navigate academic regulations, curricula, and career options."
         highlights:
-          - "Architected and developed an intelligent chatbot to provide academic support for UIT students, focusing on academic regulations, curricula, and personalized career orientation."
-          - "Won the Encouragement Prize in SEApp 2025."
-          - "Engineered a high-precision RAG (Retrieval-Augmented Generation) pipeline using a Hybrid Search strategy, combining Sparse Search (BM25) and Dense Search (Vector) to optimize retrieval accuracy."
-          - "Implemented a Multi-Agent architecture using LangGraph to handle complex logic, such as cross-referencing course prerequisites and generating tailored major recommendations based on student interests."
-          - "Optimized system performance by integrating Groq for ultra-fast LLM inference and Qdrant as a high-performance vector database, managed via LiteLLM for seamless model abstraction."
-          - "Deployed a scalable backend using FastAPI and integrated FPT Cloud infrastructure to ensure low-latency responses for concurrent user queries."
+          - "Built a hybrid RAG pipeline that combines BM25 with dense retrieval using Qdrant."
+          - "Implemented LangGraph workflows to cross-check course prerequisites and recommend majors based on student interests."
+          - "Won the Encouragement Prize at SEApp 2025."
 
       - name: Competitive Programming & Algorithm Repository
         location: "https://github.com/normalman159/Competitve-Programming"
