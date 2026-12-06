@@ -1,0 +1,169 @@
+.personal-cv {
+  --cv-navbar-offset: 8.5rem;
+  color: var(--global-text-color);
+  padding-bottom: 2rem;
+}
+
+.personal-cv a {
+  color: var(--global-theme-color);
+}
+
+.personal-cv a:focus-visible,
+.personal-cv summary:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+.personal-cv .personal-cv__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.personal-cv .personal-cv__header h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.14;
+}
+
+.personal-cv .personal-cv__role {
+  margin: 0 0 0.85rem;
+  font-size: 1.0625rem;
+}
+
+.personal-cv .personal-cv__contact,
+.personal-cv .personal-cv__section-links,
+.personal-cv .personal-cv__skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.personal-cv .personal-cv__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.personal-cv .personal-cv__pdf {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+.personal-cv .personal-cv__layout {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+
+.personal-cv .personal-cv__toc {
+  position: sticky;
+  top: var(--cv-navbar-offset);
+  border-left: 1px solid var(--global-divider-color);
+  padding-left: 0.85rem;
+}
+
+.personal-cv .personal-cv__section-links a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+.personal-cv .personal-cv__jump {
+  display: none;
+}
+
+.personal-cv .personal-cv__sections section {
+  scroll-margin-top: var(--cv-navbar-offset);
+}
+
+.personal-cv .personal-cv__sections section + section {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.personal-cv .personal-cv__sections h2 {
+  margin: 0 0 1rem;
+  font-size: 1.625rem;
+  font-weight: 500;
+}
+
+.personal-cv .personal-cv__entry + .personal-cv__entry {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.personal-cv .personal-cv__entry h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.personal-cv .personal-cv__entry p {
+  margin: 0.25rem 0 0;
+}
+
+.personal-cv .personal-cv__metadata {
+  font-size: 0.9375rem;
+}
+
+.personal-cv .personal-cv__highlights {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.personal-cv .personal-cv__highlights li + li,
+.personal-cv .personal-cv__skills li + li {
+  margin-top: 0.35rem;
+}
+
+.personal-cv .personal-cv__award-year {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.personal-cv .personal-cv__award-year .personal-cv__highlights {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  .personal-cv {
+    --cv-navbar-offset: 7rem;
+  }
+
+  .personal-cv .personal-cv__layout {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.5rem;
+  }
+
+  .personal-cv .personal-cv__toc {
+    display: none;
+  }
+
+  .personal-cv .personal-cv__jump {
+    display: block;
+    margin-top: 0.75rem;
+  }
+
+  .personal-cv .personal-cv__jump summary {
+    padding: 0.25rem 0;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .personal-cv .personal-cv__jump .personal-cv__section-links {
+    padding-left: 1rem;
+  }
+}
