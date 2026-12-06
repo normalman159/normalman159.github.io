@@ -8,64 +8,93 @@ subtitle: <a href='https://en.uit.edu.vn/'>University of Information Technology 
 profile:
   align: right
   image: profile.jpg
-  image_circular: true # crops the image to make it circular/oval
-  # more_info: >
-  #   <p>555 your office number</p>
-  #   <p>123 your address street</p>
-  #   <p>Your City, State 12345</p>
+  image_circular: true
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+selected_papers: true
+social: true
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: false
 
 latest_posts:
   enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
 og_image: /assets/img/profile.jpg
 ---
 
-Hi, I am **Tran Phuoc Thanh Nhan**, a dedicated **Computer Science Undergraduate Researcher** at the *University of Information Technology (UIT), Vietnam National University*. Fueled by a long-standing passion for mathematics and algorithmic problem-solving, I maintain an excellent academic record at UIT, with grades consistently at the **excellence level** as a Top 6% academic scholarship recipient. Currently, I balance my academic pursuits as an **Undergraduate Research Assistant** under the supervision of Dr. Dang Van Thin, and my leadership experience serving as the **Head of AI Team (Gen 6)** at *Google Developer Group (GDG) on Campus - UIT*.
+<div class="home-overview" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/home-overview.css' | relative_url | bust_file_cache }}">
 
-## Focus
+  <section class="home-overview__intro" aria-labelledby="home-intro-title">
+    <h2 id="home-intro-title">About</h2>
+    <p>I am a Computer Science undergraduate researcher at the University of Information Technology (UIT), Vietnam National University Ho Chi Minh City, working with Dr. Dang Van Thin. My work focuses on NLP, generative AI, retrieval-augmented generation, and multi-agent systems. I also lead the AI Team (Gen 6) at Google Developer Group on Campus - UIT.</p>
+    <nav class="home-overview__actions" aria-label="Explore my work">
+      <a class="home-overview__action home-overview__action--primary" href="{{ '/research/' | relative_url }}">Research</a>
+      <a class="home-overview__action" href="{{ '/publications/' | relative_url }}">Publications</a>
+      <a class="home-overview__action" href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a class="home-overview__action" href="{{ '/cv/' | relative_url }}">CV</a>
+    </nav>
+  </section>
 
-My current work revolves around building reliable and practical AI systems. I focus on:
-- **Natural Language Processing (NLP)** & **Generative AI**
-- **Retrieval-Augmented Generation (RAG)**
-- **Multi-Agent Systems**
-- **Large Language Model (LLM) fine-tuning (e.g., LoRA)**
+  <section class="home-overview__section" aria-labelledby="home-focus-title">
+    <h2 id="home-focus-title">Research interests</h2>
+    <ul class="home-overview__topics">
+      <li>Natural Language Processing &amp; Generative AI</li>
+      <li>Retrieval-Augmented Generation</li>
+      <li>Multi-Agent Systems</li>
+      <li>LLM fine-tuning (LoRA)</li>
+    </ul>
+  </section>
 
-<br/>
-<div class="bg-blue-50 border border-blue-200 text-blue-900 rounded-lg p-4 mb-4" role="alert">
-  <div class="flex">
-    <div class="flex-shrink-0">
-      <span class="text-blue-600 text-2xl" aria-hidden="true">💼</span>
+  <section class="home-overview__internship" aria-labelledby="home-internship-title">
+    <div>
+      <p class="home-overview__eyebrow">Availability</p>
+      <h2 id="home-internship-title">Seeking an AI or Software Engineering internship</h2>
+      <p>Available from December 2026 (Term 2), with interests in NLP, Generative AI, RAG, Multi-Agent Systems, and LLM fine-tuning.</p>
     </div>
-    <div class="ml-3 flex-1">
-      <h4 class="text-lg font-bold text-blue-800 mb-2">Seeking Internship — December 2026 (Term 2)</h4>
-      <p class="mb-2">I am actively looking for an <strong>AI Engineer</strong> or <strong>Software Engineer</strong> internship starting in <strong>December 2026</strong> (second academic term).</p>
-      <p class="mb-0">Open to opportunities in <strong>NLP / Generative AI / RAG / Multi-Agent Systems / LLM Fine-tuning</strong>. If you are hiring or know of relevant roles, I would love to connect!</p>
+    {% if site.data.socials.email %}
+      <a class="home-overview__contact" href="mailto:{{ site.data.socials.email | escape }}">Get in touch</a>
+    {% endif %}
+  </section>
+
+  <section class="home-overview__section" aria-labelledby="home-work-title">
+    <div class="home-overview__section-heading">
+      <h2 id="home-work-title">Highlighted work</h2>
+      <a href="{{ '/projects/' | relative_url }}">All projects</a>
     </div>
-  </div>
+    <div class="home-overview__projects">
+      <article class="home-overview__project">
+        <p class="home-overview__eyebrow">AI assistant · SEApp 2025 Encouragement Prize</p>
+        <h3><a href="{{ '/projects/2_askuit/' | relative_url }}">AskUIT AI Academic Assistant</a></h3>
+        <p>A multi-agent chatbot using hybrid-search RAG to answer questions about UIT academic procedures.</p>
+      </article>
+      <article class="home-overview__project">
+        <p class="home-overview__eyebrow">Algorithms · 150+ solutions</p>
+        <h3><a href="{{ '/projects/1_project/' | relative_url }}">Competitive Programming Repository</a></h3>
+        <p>A collection of C++ solutions and reusable templates across Codeforces, CSES, VNOI, and other platforms.</p>
+      </article>
+    </div>
+  </section>
+
+  {% assign homepage_news = site.news | sort: 'date' | reverse | slice: 0, 3 %}
+  {% if homepage_news.size > 0 %}
+    <section class="home-overview__section" aria-labelledby="home-news-title">
+      <div class="home-overview__section-heading">
+        <h2 id="home-news-title">Recent news</h2>
+        <a href="{{ '/news/' | relative_url }}">All news</a>
+      </div>
+      <div class="home-overview__news">
+        {% for news_item in homepage_news %}
+          <article class="home-overview__news-item">
+            <time datetime="{{ news_item.date | date: '%Y-%m-%d' }}">{{ news_item.date | date: '%b %Y' }}</time>
+            <div>
+              <h3><a href="{{ news_item.url | relative_url }}">{{ news_item.title | default: news_item.home_summary | escape }}</a></h3>
+              {% if news_item.home_summary %}
+                <p>{{ news_item.home_summary | escape }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 </div>
-
-<br/>
-<div class="row text-center mb-4">
-  <div class="col-sm-6 mb-2">
-    <a href="/research/" class="btn btn-primary btn-block" style="width: 100%; border-radius: 5px;">View Research Overview</a>
-  </div>
-  <div class="col-sm-6 mb-2">
-    <a href="/projects/" class="btn btn-primary btn-block" style="width: 100%; border-radius: 5px;">View Technical Projects</a>
-  </div>
-</div>
-
-## Highlighted Work
-
-Bridging the gap between academic theory and practical software engineering, I architect impactful systems:
-
-1. **AskUIT AI Academic Assistant:** An intelligent chatbot that won the Encouragement Prize at SEApp 2025. This project leverages a *Multi-Agent architecture* and a *Hybrid Search RAG pipeline* to deliver university-specific academic support.
-2. **Competitive Programming Repository:** My long-standing algorithm collection (150+ highly optimized solutions across Codeforces, CSES, VNOI). It demonstrates my deep foundation in discrete math and high-performance C++.

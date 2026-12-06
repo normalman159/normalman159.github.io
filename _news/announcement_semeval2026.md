@@ -1,8 +1,10 @@
 ---
 layout: post
+title: Paper Accepted at SemEval-2026 Task 9
 date: 2026-07-01 10:00:00-0400
 inline: true
 related_posts: false
+home_summary: Our counterfactual data augmentation work for multi-label hate speech detection was accepted to SemEval-2026 Task 9.
 ---
 
 **Paper accepted at SemEval-2026 Task 9:** *Gradient Descenders at SemEval-2026 Task 9: Data-Centric Counterfactual Augmentation for Multi-Label Hate Speech Detection* (with Dang Van Thin).

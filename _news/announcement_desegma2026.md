@@ -1,8 +1,10 @@
 ---
 layout: post
+title: Paper Accepted at DeSegMa-IT
 date: 2026-06-15 10:00:00-0400
 inline: true
 related_posts: false
+home_summary: Our DeSegMa-IT shared-task paper studies LLM-generated text detection and machine-written span identification.
 ---
 
 **Paper accepted at DeSegMa-IT:** *Gradient Descenders at DeSegMa-IT: Leveraging Monolingual Transformer for LLM-Generated Text Detection and Boundary Identification* (with Bui Hong Son and Dang Van Thin).
