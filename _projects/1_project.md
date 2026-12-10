@@ -1,30 +1,23 @@
 ---
 layout: page
 title: Competitive Programming Repository
-description: Long-running collection of 150+ optimized C++ solutions, contest templates, and algorithm practice across major online judges.
+description: A collection of 150+ C++ solutions and reusable contest templates from Codeforces, CSES, VNOI, and other online judges.
+repository_url: https://github.com/normalman159/Competitve-Programming
 img: assets/img/projects/1_project.jpg
 importance: 2
 category: work
 related_publications: false
 ---
 
-> **Foundational algorithmic skill base — 150+ solutions across Codeforces, CSES, VNOI, and UIT platforms**
+[Browse repository]({{ page.repository_url }})
 
-![C++](https://img.shields.io/badge/C++-100%25-00599C?logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-utility-3776AB?logo=python&logoColor=white)
-![Git](https://img.shields.io/badge/Git-version%20control-F05032?logo=git&logoColor=white)
-[![GitHub](https://img.shields.io/badge/View_on_GitHub-Competitve--Programming-181717?logo=github)](https://github.com/normalman159/Competitve-Programming)
+I started this repository in 2022 to collect C++ solutions, reusable templates, and practice notes. It covers Codeforces, CSES, VNOI, LQDOJ, and UIT training sets.
 
-## Overview
+## Selected Examples
 
-The **Competitive Programming Repository** is my long-running collection of optimized solutions, reusable data structure templates, and contest practice notes. Started in 2022 and continuously updated, it serves as a personal knowledge base and skill foundation that directly supports my research engineering work.
-
-## Key Strengths
-
-- **150+ highly-optimized C++ solutions** covering classical competitive programming domains
-- **Reusable C++ templates** designed for contest speed and clarity
-- **Multi-platform coverage:** Codeforces, CSES, VNOI, LQDOJ, Vietnamese OJ sets, UIT training
-- **Mental discipline & problem decomposition** – transferable to AI system design and research implementation
+- [CSES · Edit Distance]({{ page.repository_url }}/blob/main/CSES/Dynamic%20Programming/Edit_Distance.cpp) — a dynamic programming solution for computing the minimum number of edits between two strings.
+- [VNOI · AtCoder Frog 1]({{ page.repository_url }}/blob/main/VNOI/atcoder_dp_a.cpp) — a dynamic programming solution for minimizing jump cost.
+- [C++ contest template]({{ page.repository_url }}/blob/main/Template/Code.cpp) — a starting point for contest submissions.
 
 ## Topics Covered
 
@@ -36,14 +29,6 @@ The **Competitive Programming Repository** is my long-running collection of opti
 | Mathematics | Number Theory, Combinatorics, Probability, Geometry, Modular Arithmetic |
 | Strings | KMP, Z-Algorithm, Suffix Arrays, Aho-Corasick, String Hashing |
 | Implementation | Fast I/O, Bit Tricks, Contest Utilities, Template Library |
-
-## Honours
-
-| Achievement | Competition | Date |
-| --- | --- | --- |
-| First Prize | Danang's Computer Science Competition | 2024-05 |
-| Third Prize (Bronze Medal) | 5th Informatics Olympiad in the Central Region and Highlands | 2024-03 |
-| Third Prize | HueICT Challenge | 2024-03 |
 
 ## Repository Structure
 
@@ -58,14 +43,4 @@ Competitve-Programming/
 └── Wecode - UIT/          # University practice assignments
 ```
 
-## Relevance to Research
-
-Strong algorithmic foundations enable:
-- Efficient implementation of retrievers, indexers, and search algorithms
-- Rigorous evaluation and ablation study design
-- Fast prototyping of ML system components
-
-## Explore the Project
-
-- [View the GitHub repository](https://github.com/normalman159/Competitve-Programming)
-- Contact: [`normalman159` on GitHub](https://github.com/normalman159)
+See [Awards on my CV]({{ '/cv/' | relative_url }}#awards) for competition results.
