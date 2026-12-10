@@ -2,65 +2,55 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Projects by Tran Phuoc Thanh Nhan, including AI assistants, RAG systems, multi-agent applications, and competitive programming repositories.
+description: An AI assistant for UIT students and a repository of C++ solutions and contest templates.
 nav: true
 nav_order: 4
-display_categories: [work, fun]
-horizontal: false
 og_image: /assets/img/profile.jpg
 ---
 
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
-
 {% assign sorted_projects = site.projects | sort: "importance" %}
 
-  <!-- Generate cards for each project -->
+<div class="project-index" id="work" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/project-index.css' | relative_url | bust_file_cache }}">
 
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
+  {% for project in sorted_projects %}
+    <article class="project-index__item{% if forloop.first %} project-index__item--featured{% endif %}" aria-labelledby="project-{{ forloop.index }}">
+      <div>
+        <h2 id="project-{{ forloop.index }}">{{ project.title | escape }}</h2>
+        {% if project.award %}
+          <p class="project-index__award">{{ project.award | escape }}</p>
+        {% endif %}
+        <p>{{ project.description | escape }}</p>
+        {% if project.contribution %}
+          <p><strong>My contribution.</strong> {{ project.contribution | escape }}</p>
+        {% endif %}
+        <ul class="project-index__links" aria-label="Links for {{ project.title | escape }}">
+          {% if project.demo_url %}
+            <li><a class="project-index__primary" href="{{ project.demo_url | escape }}">Watch demo</a></li>
+            <li><a href="{{ project.url | relative_url }}">Project details</a></li>
+            {% if project.repository_url %}
+              <li><a href="{{ project.repository_url | escape }}">GitHub</a></li>
+            {% endif %}
+          {% else %}
+            {% if project.repository_url %}
+              <li><a class="project-index__primary" href="{{ project.repository_url | escape }}">Browse repository</a></li>
+            {% endif %}
+            <li><a href="{{ project.url | relative_url }}">Project details</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      {% if forloop.first and project.img %}
+        <img
+          class="project-index__preview"
+          src="{{ project.img | relative_url }}"
+          alt="{{ project.image_alt | escape }}"
+          {% if project.image_width and project.image_height %}
+            width="{{ project.image_width }}"
+            height="{{ project.image_height }}"
+          {% endif %}
+          decoding="async"
+        >
+      {% endif %}
+    </article>
+  {% endfor %}
 </div>

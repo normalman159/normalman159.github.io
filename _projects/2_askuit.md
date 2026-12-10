@@ -1,28 +1,32 @@
 ---
 layout: page
 title: AskUIT AI Academic Assistant
-description: An intelligent multi-agent chatbot combining hybrid retrieval RAG to assist students with university academic procedures and inquiries.
+description: An AI assistant that helps UIT students find information about academic regulations, course registration, and curricula.
 img: assets/img/projects/2_project_cover.png
+image_alt: Vietnamese AskUIT chat interface with a welcome message and a question field.
+image_width: 1391
+image_height: 829
+award: Encouragement Prize · SEApp 2025
+contribution: I built a hybrid RAG pipeline with BM25 and Qdrant and implemented LangGraph workflows to check course prerequisites and recommend majors based on student interests.
+demo_url: https://www.youtube.com/watch?v=rfx6GomsOMY
+repository_url: https://github.com/eiyuumiru/AskUIT
+poster_url: https://drive.google.com/file/d/1GBmri6AC2KHQ1zGGOlMZdXBGsKRB-kuX/view?usp=sharing
 importance: 1
 category: work
 related_publications: false
 ---
 
-> **Encouragement Prize Winner at SEApp 2025**
+**{{ page.award }}**
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688?logo=fastapi&logoColor=white)
-![RAG](https://img.shields.io/badge/Architecture-Hybrid%20RAG-orange)
-![Multi-Agent](https://img.shields.io/badge/Agent-Multi--Agent-blue)
-[![Demo Video](https://img.shields.io/badge/Watch_Demo-YouTube-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=rfx6GomsOMY)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white)](https://github.com/eiyuumiru/AskUIT)
-[![Poster](https://img.shields.io/badge/View_Poster-Google_Drive-4285F4?logo=google-drive&logoColor=white)](https://drive.google.com/file/d/1GBmri6AC2KHQ1zGGOlMZdXBGsKRB-kuX/view?usp=sharing)
+[Watch demo]({{ page.demo_url }}) · [GitHub]({{ page.repository_url }}) · [View poster]({{ page.poster_url }})
 
 ## Overview
 
-**AskUIT AI Academic Assistant** is an intelligent conversational agent engineered to answer student inquiries about academic rules, schedules, course registration, and administrative procedures at the University of Information Technology (UIT - VNUHCM).
+AskUIT helps students at the University of Information Technology (UIT) navigate academic rules, curricula, schedules, and course registration. It routes questions to specialized agents and retrieves information from university documents to support its answers.
 
-By combining a **Multi-Agent orchestration architecture** with a **Hybrid Search Retrieval-Augmented Generation (RAG)** pipeline, AskUIT delivers accurate, context-grounded, and verifiable responses while minimizing hallucinations.
+## My Contribution
+
+{{ page.contribution }}
 
 ## Demo Video
 
@@ -37,13 +41,8 @@ By combining a **Multi-Agent orchestration architecture** with a **Hybrid Search
   ></iframe>
 </div>
 
-## Project Poster
+## Key Features
 
-Explore the complete AskUIT project poster for an overview of its architecture, workflow, and technical implementation: [view the project poster on Google Drive](https://drive.google.com/file/d/1GBmri6AC2KHQ1zGGOlMZdXBGsKRB-kuX/view?usp=sharing).
-
-## Key Features & Achievements
-
-- **Award-winning project:** Awarded Encouragement Prize at **SEApp 2025**.
 - **Hybrid Search RAG:** Merges dense vector embeddings with sparse keyword search (BM25) to accurately match Vietnamese academic terminology.
 - **Multi-Agent System:** Routes queries to domain-specific agents (e.g., regulations, course metadata, schedules, general inquiry).
 - **Verifiable Sources:** Links responses directly back to official university document sources and regulations.
@@ -109,8 +108,11 @@ PDF Raw Data → Loading → Chunking → Embedding → Storing → Qdrant Vecto
 | **Session Memory** | Custom History Store | Conversation history per session for multi‑turn context |
 | **Reasoning Module** | Major Analysis (checklist‑based) | Structured reasoning & insight generation for complex academic queries |
 
+## Project Poster
+
+[View the AskUIT project poster]({{ page.poster_url }}) for an overview of the architecture and workflow.
 
 ## Related Links
 
-- Research Focus: Multi-Agent Systems & RAG
-- Institution: University of Information Technology (UIT - VNU-HCM)
+- [Research directions]({{ '/research/' | relative_url }})
+- [University of Information Technology](https://en.uit.edu.vn/)
