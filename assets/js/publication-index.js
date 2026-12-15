@@ -1,24 +1,33 @@
-const publicationIndex = document.querySelector(".publication-index");
-
-if (publicationIndex) {
+for (const publicationIndex of document.querySelectorAll(".publication-index")) {
   const filter = publicationIndex.querySelector("#bibsearch");
   if (filter) filter.placeholder = "Title, author, or venue";
 
-  for (const links of publicationIndex.querySelectorAll(".bibliography > li .links")) {
-    const publication = links.parentElement;
+  for (const row of publicationIndex.querySelectorAll("ol.bibliography > li > .row")) {
+    const publication = row.querySelector(":scope > [id]");
+    if (!publication) continue;
+
+    const venue = row.querySelector(":scope > .abbr abbr");
+    const title = publication.querySelector(".title");
+    if (venue && title) {
+      venue.classList.remove("rounded", "w-100");
+      title.prepend(venue, " ");
+    }
+
+    const links = publication.querySelector(".links");
+    if (!links) continue;
+
     const externalLinks = [...links.querySelectorAll("a[href]")];
     for (const link of externalLinks) link.removeAttribute("role");
 
     const paper = externalLinks.find((link) => link.textContent.trim() === "HTML");
     if (paper) {
       paper.textContent = "Paper";
-      paper.classList.add("publication-index__paper");
-      links.prepend(paper);
       for (const link of externalLinks) {
         if (link !== paper && link.href === paper.href && link.textContent.trim() === "DOI") link.remove();
       }
     }
 
+    const controls = [];
     for (const [kind, label] of [
       ["abstract", "Abstract"],
       ["bibtex", "BibTeX"],
@@ -27,7 +36,8 @@ if (publicationIndex) {
       const panel = publication.querySelector(`div.${kind}.hidden`);
       if (!trigger || !panel) continue;
 
-      trigger.textContent = label;
+      controls.push(trigger);
+      trigger.setAttribute("aria-label", label);
       trigger.tabIndex = 0;
       panel.id = `${publication.id}-${kind}`;
       trigger.setAttribute("aria-controls", panel.id);
@@ -43,5 +53,8 @@ if (publicationIndex) {
         }
       });
     }
+
+    if (paper) controls.push(paper);
+    links.prepend(...controls);
   }
 }

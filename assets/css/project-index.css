@@ -39,7 +39,7 @@
 }
 
 .project-index__preview {
-  display: block;
+  display: none;
   width: 100%;
   height: auto;
   border-radius: 0.3rem;
@@ -82,7 +82,11 @@
 }
 
 @media (min-width: 768px) {
-  .project-index__item--featured {
+  .project-index__item--with-preview {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .project-index__preview {
+    display: block;
   }
 }

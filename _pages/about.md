@@ -10,7 +10,7 @@ profile:
   image: profile.jpg
   image_circular: true
 
-selected_papers: true
+selected_papers: false
 social: true
 
 announcements:
@@ -98,3 +98,13 @@ og_image: /assets/img/profile.jpg
     </section>
   {% endif %}
 </div>
+
+<section class="publication-index" aria-labelledby="selected-works-title" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/publication-index.css' | relative_url | bust_file_cache }}">
+  <script src="{{ '/assets/js/publication-index.js' | relative_url | bust_file_cache }}" type="module"></script>
+  <header class="publication-index__header">
+    <h2 id="selected-works-title">Selected Works</h2>
+    <a href="{{ '/publications/' | relative_url }}">All publications</a>
+  </header>
+  {% include selected_papers.liquid %}
+</section>
