@@ -1,50 +1,53 @@
-name: Update TOCs
-# This workflow automatically updates the Table of Contents (TOC) in markdown files
+name: Preview TOC updates
 
 on:
-  push:
+  pull_request:
     branches:
       - main
-      - master
     paths:
       - "*.md"
-  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build:
+  toc-preview:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # OR "2" -> To retrieve the preceding commit.
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c # v46
-        with:
-          files: ./*.md
-
-      - name: Updated toc on all markdown changed files
+      - name: Generate a patch for changed root Markdown files
+        id: toc
         env:
-          ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          curl https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc -o gh-md-toc
-          chmod a+x gh-md-toc
-          for file in ${ALL_CHANGED_FILES}; do
-            # Check if the file is a markdown file
-            if [[ "$file" != *.md ]]; then
-              continue
-            fi
-            ./gh-md-toc --indent 2 --insert --no-backup --hide-footer $file
-          done
-          rm gh-md-toc
+          changed_files="${RUNNER_TEMP}/toc-files"
+          git diff --name-only -z --diff-filter=ACMR "$BASE_SHA" HEAD -- ':(top,glob)*.md' > "$changed_files"
+          if [[ ! -s "$changed_files" ]]; then
+            exit 0
+          fi
 
-      - name: Commit changes
-        if: steps.changed-files.outputs.any_changed == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v5.0.1
+          formatter="${RUNNER_TEMP}/gh-md-toc"
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc --output "$formatter"
+          while IFS= read -r -d '' file; do
+            bash "$formatter" --indent 2 --insert --no-backup --hide-footer "./$file"
+          done < "$changed_files"
+
+          patch="${RUNNER_TEMP}/toc.patch"
+          git diff --binary -- ':(top,glob)*.md' > "$patch"
+          if [[ -s "$patch" ]]; then
+            echo "has_patch=true" >> "$GITHUB_OUTPUT"
+            echo 'Download the **toc-patch** artifact and apply it to the pull request branch with `git apply toc.patch`.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload the suggested TOC changes
+        if: steps.toc.outputs.has_patch == 'true'
+        uses: actions/upload-artifact@v4
         with:
-          commit_message: Auto update markdown TOC
+          name: toc-patch
+          path: ${{ runner.temp }}/toc.patch
+          if-no-files-found: error

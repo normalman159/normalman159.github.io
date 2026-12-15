@@ -21,22 +21,10 @@ on:
       - ".github/workflows/unit-tests.yml"
   pull_request:
     branches:
-      - master
       - main
-      - v1.0-dev
-    paths:
-      - "Gemfile"
-      - "Gemfile.lock"
-      - "_config.yml"
-      - "_data/**"
-      - "_pages/**"
-      - "_posts/**"
-      - "_projects/**"
-      - "assets/**"
-      - "test/**"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/unit-tests.yml"
+
+permissions:
+  contents: read
 
 jobs:
   comments-integration-tests:
@@ -44,6 +32,8 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
