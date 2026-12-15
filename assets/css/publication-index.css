@@ -68,6 +68,20 @@
   margin-top: 1rem;
 }
 
+.publication-index .publication-index__group + .publication-index__group {
+  margin-top: 1.5rem;
+}
+
+.publication-index .publication-index__group > h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.publication-index__group:has(ol.bibliography > li.unloaded):not(:has(ol.bibliography > li:not(.unloaded))) {
+  display: none;
+}
+
 .publication-index ol.bibliography {
   margin: 0 0 1.25rem;
   padding: 0;
@@ -167,7 +181,7 @@
   display: none;
 }
 
-.publication-index .publications:has(ol.bibliography):not(:has(ol.bibliography > li:not(.unloaded))) .publication-index__empty {
+.publication-index .publications:has(ol.bibliography > li.unloaded):not(:has(ol.bibliography > li:not(.unloaded))) .publication-index__empty {
   display: block;
 }
 

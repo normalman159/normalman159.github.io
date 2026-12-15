@@ -27,7 +27,25 @@ og_image: /assets/img/profile.jpg
   </div>
 
   <div class="publications">
-    {% bibliography --group_by none %}
+    {% capture journal_count %}{% bibliography_count --query @article %}{% endcapture %}
+    {% assign journal_count = journal_count | plus: 0 %}
+    {% if journal_count > 0 %}
+      <section class="publication-index__group" aria-labelledby="journal-publications-title">
+        <h2 id="journal-publications-title">Journal Publications</h2>
+        {% bibliography --group_by none --query @article %}
+      </section>
+    {% endif %}
+
+    {% capture conference_count %}{% bibliography_count --query @inproceedings, @conference %}{% endcapture %}
+    {% assign conference_count = conference_count | plus: 0 %}
+    {% if conference_count > 0 %}
+      <section class="publication-index__group" aria-labelledby="conference-publications-title">
+        <h2 id="conference-publications-title">Conference Publications</h2>
+        {% bibliography --group_by none --query @inproceedings, @conference %}
+      </section>
+    {% endif %}
+
     <p class="publication-index__empty" role="status">No publications match your search.</p>
+
   </div>
 </div>
