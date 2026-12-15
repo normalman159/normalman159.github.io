@@ -21,7 +21,10 @@ module.exports = {
     trace: "retain-on-failure",
   },
   webServer: {
-    command: 'bundle exec jekyll serve --host 127.0.0.1 --port 4000 --baseurl "" --no-watch --quiet',
+    command:
+      process.env.PLAYWRIGHT_PREBUILT === "true"
+        ? "python -m http.server 4000 --bind 127.0.0.1 --directory _site"
+        : 'bundle exec jekyll serve --host 127.0.0.1 --port 4000 --baseurl "" --no-watch --quiet',
     cwd: repoRoot,
     url: siteURL,
     reuseExistingServer: !process.env.CI,
