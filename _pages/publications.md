@@ -27,7 +27,7 @@ og_image: /assets/img/profile.jpg
   </div>
 
   <div class="publications">
-    {% bibliography --group_by type,year --group_order ascending,descending %}
+    {% bibliography --group_by none %}
     <p class="publication-index__empty" role="status">No publications match your search.</p>
   </div>
 </div>
