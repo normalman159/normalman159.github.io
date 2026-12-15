@@ -3,7 +3,6 @@ name: Deploy site
 on:
   push:
     branches:
-      - master
       - main
     paths:
       - "assets/**"
@@ -25,38 +24,21 @@ on:
       - "!docs/CONTRIBUTING.md"
   pull_request:
     branches:
-      - master
       - main
-    paths:
-      - "assets/**"
-      - "**.bib"
-      - "**.html"
-      - "**.js"
-      - "**.liquid"
-      - "**/*.md"
-      - "**.yml"
-      - "Gemfile"
-      - "Gemfile.lock"
-      - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
-      - "!lighthouse_results/**"
-      - "!docs/CONTRIBUTING.md"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy:
+  site-build:
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
@@ -91,8 +73,38 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Verify homepage exists
+        run: test -s _site/index.html
+      - name: Archive the site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: tar -C _site -cf "${RUNNER_TEMP}/site.tar" .
+      - name: Upload the site archive
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-site
+          path: ${{ runner.temp }}/site.tar
+          if-no-files-found: error
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: site-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download the site archive
+        uses: actions/download-artifact@v4
+        with:
+          name: deployment-site
+          path: ${{ runner.temp }}
+      - name: Extract the site
+        run: |
+          mkdir -p _site
+          tar -xf "${RUNNER_TEMP}/site.tar" -C _site
       - name: Deploy 🚀
-        if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
