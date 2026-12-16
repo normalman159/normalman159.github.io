@@ -66,6 +66,8 @@ test("opens the MAPR publication project and copies its citation", async ({ page
   expect(citation).toContain("@inproceedings{nhan2026retrieval,");
   expect(citation).toContain("author    = {Nhan, Tran Phuoc Thanh and Huynh, Nguyen Phu and Truong, Truong Quoc and Thin, Dang Van}");
   expect(citation).toContain("doi       = {10.1109/mapr72750.2026.11685790}");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.screenshot({ path: testInfo.outputPath(`mapr-${testInfo.project.name}.png`), fullPage: true, animations: "disabled" });
 
   await page.getByRole("link", { name: "Back to Publications" }).click();
