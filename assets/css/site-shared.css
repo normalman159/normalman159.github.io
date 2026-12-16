@@ -1,0 +1,91 @@
+/* Site tokens extend the colors supplied by al_folio_core. */
+:root {
+  --site-radius-xs: 0.2rem;
+  --site-radius-sm: 0.375rem;
+  --site-radius-md: 0.45rem;
+  --site-radius-lg: 0.5rem;
+  --site-radius-pill: 999px;
+  --site-space-section: 1.75rem;
+  --site-space-page-bottom: 2rem;
+  --site-scroll-offset: 5rem;
+  --site-focus-outline: 2px solid var(--global-theme-color);
+}
+
+/* Shared primitives leave layout refinements to page styles. */
+:where(.site-page) {
+  padding-bottom: var(--site-space-page-bottom);
+}
+
+:where(.site-page) a {
+  color: var(--global-theme-color);
+  text-decoration: var(--site-link-decoration, underline);
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+:where(.site-page-header) {
+  padding-bottom: var(--site-header-padding, 1.25rem);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+:where(.site-page-header) h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 500;
+}
+
+.site-btn,
+:where(.site-page .publications .links) .btn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--site-btn-padding, 0.5rem 0.9rem);
+  border: 1px solid var(--site-btn-border, var(--global-divider-color));
+  border-radius: var(--site-btn-radius, var(--site-radius-sm));
+  background: var(--global-bg-color);
+  color: var(--site-btn-color, var(--global-theme-color));
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.site-btn--outline {
+  border-color: var(--site-btn-border, currentColor);
+}
+
+.site-btn--primary {
+  border-color: var(--global-theme-color);
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
+}
+
+.site-btn[hidden] {
+  display: none;
+}
+
+.site-card {
+  padding: var(--site-card-padding, 1rem);
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--site-card-radius, var(--site-radius-md));
+}
+
+:where(.site-pill) {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--site-radius-pill);
+  color: var(--global-text-color);
+  font-size: 0.9rem;
+}
+
+:where(.site-divider-list) > * + *,
+:where(.site-divider-item) + .site-divider-item,
+:where(.site-divider) {
+  margin-top: var(--site-divider-margin, var(--site-space-section));
+  padding-top: var(--site-divider-padding, 1.25rem);
+  border-top: 1px solid var(--global-divider-color);
+}
+
+:where(.site-list-reset),
+:where(.site-page) ol.bibliography {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
