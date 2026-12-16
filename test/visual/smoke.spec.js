@@ -52,6 +52,10 @@ test("opens the MAPR publication project and copies its citation", async ({ page
   await expect(page.getByRole("contentinfo")).toHaveText(footerText);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-family", headingFont);
   await expect(page.locator(".publication-content p").first()).toHaveCSS("font-family", bodyFont);
+  const authors = page.getByRole("list", { name: "Authors", exact: true });
+  await expect(authors.getByRole("listitem")).toHaveText(["Tran Phuoc Thanh Nhan,", "Huynh Nguyen Phu,", "Truong Quoc Truong,", "Dang Van Thin"]);
+  await expect(authors.locator("sup")).toHaveCount(0);
+  await expect(page.getByText("Indicates Equal Contribution")).toHaveCount(0);
   await expect(page.getByRole("list", { name: "Three stages of RAFT training" })).toHaveCSS("display", "grid");
   await expect(page.getByRole("table")).toContainText("93.64%");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
