@@ -1,7 +1,7 @@
 .personal-cv {
   --cv-navbar-offset: 8.5rem;
   color: var(--global-text-color);
-w  --site-header-padding: 1.5rem;
+  --site-header-padding: 1.5rem;
   --site-link-decoration: none;
 }
 .personal-cv .personal-cv__header h1 {
