@@ -94,6 +94,13 @@ jobs:
         env:
           PLAYWRIGHT_PREBUILT: "true"
         run: npm run test:visual -- smoke.spec.js
+      - name: Upload publication page previews
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-page-previews
+          path: test-results/**/mapr-*.png
+          if-no-files-found: error
       - name: Archive the site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
