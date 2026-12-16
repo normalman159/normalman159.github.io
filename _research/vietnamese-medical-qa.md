@@ -66,6 +66,105 @@ Table III of the paper reports the following test results for the Llama-3-8B bac
 
 RAFT improved Accuracy by **18.76 percentage points** over Provided-Context CoT and by **1.98 percentage points** over direct fine-tuning on the same backbone.
 
+### Detailed results
+
+Table III compares all eight configurations on the VMHQA test set. **R** and **P** denote recall and precision for each answer option. All values are percentages, and bold marks the highest value in each metric column.
+
+<p class="publication-table-hint">Scroll horizontally to see all columns.</p>
+<div class="publication-table-scroll" role="region" aria-label="Detailed VMHQA results table" tabindex="0">
+  <table class="publication-results-table">
+    <caption>Overall performance on the VMHQA test set</caption>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <thead>
+      <tr>
+        <th rowspan="2" scope="col">Method</th>
+        <th rowspan="2" scope="col">Backbone</th>
+        <th colspan="2" scope="colgroup">Option A</th>
+        <th colspan="2" scope="colgroup">Option B</th>
+        <th colspan="2" scope="colgroup">Option C</th>
+        <th colspan="2" scope="colgroup">Option D</th>
+        <th rowspan="2" scope="col">Macro-F1</th>
+        <th rowspan="2" scope="col">Accuracy</th>
+      </tr>
+      <tr>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="publication-results-best">
+        <th scope="row">Ours (RAFT)</th>
+        <td>Llama-3-8B</td>
+        <td><strong>95.14</strong></td><td><strong>94.87</strong></td>
+        <td><strong>93.51</strong></td><td><strong>93.10</strong></td>
+        <td><strong>91.51</strong></td><td>93.27</td>
+        <td><strong>93.46</strong></td><td><strong>93.90</strong></td>
+        <td><strong>93.56</strong></td><td><strong>93.64</strong></td>
+      </tr>
+      <tr>
+        <th scope="row">DSF with provided context</th>
+        <td>Llama-3-8B</td>
+        <td>94.57</td><td>89.70</td><td>89.18</td><td>92.79</td>
+        <td>89.62</td><td>93.14</td><td>91.59</td><td>92.45</td>
+        <td>91.59</td><td>91.66</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th rowspan="3" scope="rowgroup">Provided-Context baseline</th>
+        <td>Llama-3-8B</td>
+        <td>79.71</td><td>82.79</td><td>72.73</td><td>80.00</td>
+        <td>77.36</td><td>89.62</td><td>66.82</td><td>84.12</td>
+        <td>78.73</td><td>74.88</td>
+      </tr>
+      <tr>
+        <td>Llama-3-70B</td>
+        <td>90.86</td><td>82.17</td><td>87.45</td><td>83.13</td>
+        <td>81.60</td><td><strong>95.58</strong></td><td>84.11</td><td>92.31</td>
+        <td>86.90</td><td>86.96</td>
+      </tr>
+      <tr>
+        <td>Gemma-2-9B</td>
+        <td>57.43</td><td>93.49</td><td>57.58</td><td>79.17</td>
+        <td>57.08</td><td>70.76</td><td>51.40</td><td>78.01</td>
+        <td>65.75</td><td>56.11</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th rowspan="3" scope="rowgroup">Zero-Context baseline</th>
+        <td>Llama-3-8B</td>
+        <td>80.00</td><td>73.49</td><td>67.97</td><td>70.40</td>
+        <td>70.75</td><td>72.82</td><td>67.29</td><td>80.45</td>
+        <td>72.71</td><td>72.59</td>
+      </tr>
+      <tr>
+        <td>Llama-3-70B</td>
+        <td>91.14</td><td>79.55</td><td>77.92</td><td>81.45</td>
+        <td>77.36</td><td>89.62</td><td>79.44</td><td>88.54</td>
+        <td>82.85</td><td>82.72</td>
+      </tr>
+      <tr>
+        <td>Gemma-2-9B</td>
+        <td>55.43</td><td>79.18</td><td>68.40</td><td>73.15</td>
+        <td>72.64</td><td>53.66</td><td>74.30</td><td>77.18</td>
+        <td>68.34</td><td>66.04</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Qualitative Analysis and Case Study
 
 Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions, answer choices, evidence excerpts, and predictions are shown below.

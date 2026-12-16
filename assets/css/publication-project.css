@@ -144,8 +144,52 @@
   white-space: nowrap;
 }
 
-.publication-project .publication-content tbody tr:last-child {
+.publication-project .publication-content table:not(.publication-results-table) tbody tr:last-child,
+.publication-project .publication-results-best {
   background: var(--global-code-bg-color);
+}
+
+.publication-project .publication-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.publication-project .publication-table-scroll:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+.publication-project .publication-table-hint {
+  display: none;
+}
+
+.publication-project .publication-content .publication-results-table {
+  min-width: 45rem;
+  font-size: 0.875rem;
+}
+
+.publication-project .publication-results-table caption {
+  caption-side: top;
+  padding: 0.5rem 0.375rem;
+  text-align: left;
+}
+
+.publication-project .publication-content .publication-results-table th[scope="colgroup"] {
+  text-align: center;
+}
+
+.publication-project .publication-content .publication-results-table thead tr:first-child th:nth-child(2),
+.publication-project .publication-content .publication-results-table td:first-of-type {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.publication-project .publication-results-table :is(tbody th, thead tr:first-child th:first-child) {
+  text-align: left;
+}
+
+.publication-project .publication-results-table th[rowspan] {
+  vertical-align: middle;
 }
 
 .publication-project .publication-case {
@@ -213,6 +257,15 @@
 
 .publication-project .publication-attribution {
   font-size: 0.875rem;
+}
+
+@media (width < 62rem) {
+  .publication-project .publication-table-hint {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+  }
 }
 
 @media (max-width: 620px) {
