@@ -3,10 +3,11 @@ layout: publication-project
 title: Retrieval-Augmented Fine-Tuning with Reasoning Distillation for Vietnamese Medical Question Answering
 description: Reasoning distillation helps Llama-3-8B use evidence in Vietnamese medical multiple-choice questions when the supplied context also contains distractors.
 authors:
-  - Tran Phuoc Thanh Nhan
-  - Huynh Nguyen Phu
-  - Truong Quoc Truong
-  - Dang Van Thin
+  - name: Tran Phuoc Thanh Nhan
+    url: /
+  - name: Huynh Nguyen Phu
+  - name: Truong Quoc Truong
+  - name: Dang Van Thin
 affiliations:
   - University of Information Technology, Vietnam National University Ho Chi Minh City
 venue: MAPR 2026

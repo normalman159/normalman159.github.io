@@ -8,15 +8,33 @@ layout: default
   <header class="publication-header">
     <a class="publication-nav" href="{{ '/publications/' | relative_url }}">← Back to Publications</a>
     <h1 class="publication-title">{{ page.title | escape }}</h1>
-    <ul class="publication-authors" aria-label="Authors">
+    {% assign has_equal_contribution = false %}
+    <ul class="publication-authors" role="list" aria-label="Authors">
       {% for author in page.authors %}
-        <li>{{ author | escape }}</li>
+        {% assign author_name = author.name | default: author %}
+        <li>
+          {%- if author.url -%}
+            <a href="{{ author.url | relative_url }}">{{ author_name | escape }}</a>
+          {%- else -%}
+            {{ author_name | escape }}
+          {%- endif -%}
+          {%- if author.equal_contribution == true -%}
+            {%- assign has_equal_contribution = true -%}
+            <sup aria-label="Equal contribution">*</sup>
+          {%- endif -%}
+          {%- unless forloop.last -%}
+            <span class="publication-author-separator" aria-hidden="true">,</span>
+          {%- endunless -%}
+        </li>
       {% endfor %}
     </ul>
     {% for affiliation in page.affiliations %}
       <p class="publication-affiliation">{{ affiliation | escape }}</p>
     {% endfor %}
     <p class="publication-venue">{{ page.venue | escape }}</p>
+    {% if has_equal_contribution %}
+      <p class="publication-equal-contribution"><sup aria-hidden="true">*</sup>Indicates Equal Contribution</p>
+    {% endif %}
     <div class="publication-links" aria-label="Paper resources" role="group">
       <a class="publication-action" href="https://doi.org/{{ page.citation.doi | escape }}">Paper</a>
       {% for resource in page.resources %}
