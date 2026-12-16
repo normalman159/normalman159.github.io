@@ -8,11 +8,13 @@ nav_order: 4
 og_image: /assets/img/profile.jpg
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/repositories.css' | relative_url | bust_file_cache }}">
+
 {% if site.data.repositories.github_users %}
 
 ## GitHub users
 
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
+<div class="repositories flex flex-wrap">
   {% for user in site.data.repositories.github_users %}
     {% include repository/repo_user.liquid username=user %}
   {% endfor %}
@@ -26,7 +28,7 @@ og_image: /assets/img/profile.jpg
 
   <h4>{{ user }}</h4>
   {% endif %}
-  <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
+  <div class="repositories flex flex-wrap">
   {% include repository/repo_trophies.liquid username=user %}
   </div>
 
@@ -40,7 +42,7 @@ og_image: /assets/img/profile.jpg
 
 ## GitHub Repositories
 
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
+<div class="repositories flex flex-wrap">
   {% for repo in site.data.repositories.github_repos %}
     {% include repository/repo.liquid repository=repo %}
   {% endfor %}

@@ -8,18 +8,19 @@ nav_order: 3
 og_image: /assets/img/profile.jpg
 ---
 
-<div class="publication-index" markdown="0">
+<div class="publication-index site-page" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/site-shared.css' | relative_url | bust_file_cache }}">
   <link rel="stylesheet" href="{{ '/assets/css/publication-index.css' | relative_url | bust_file_cache }}">
   <script src="{{ '/assets/js/publication-index.js' | relative_url | bust_file_cache }}" type="module"></script>
 
-  <header class="publication-index__header">
+  <header class="publication-index__header site-page-header flex flex-wrap">
     <h1>Publications</h1>
     {% if site.data.socials.scholar_userid %}
       <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid | url_encode }}">Google Scholar</a>
     {% endif %}
   </header>
 
-  <div class="publication-index__filter">
+  <div class="publication-index__filter grid">
     {% if site.bib_search %}
       <label for="bibsearch">Filter publications</label>
       {% include bib_search.liquid %}

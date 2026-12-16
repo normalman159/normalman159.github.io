@@ -14,20 +14,21 @@ og_image: /assets/img/profile.jpg
 {% assign section_names = 'Experience,Education,Projects,Awards,Skills' | split: ',' %}
 {% capture section_links %}
 
-  <ul class="personal-cv__section-links">
+  <ul class="personal-cv__section-links site-list-reset">
     {% for section_name in section_names %}
-      <li><a href="#{{ section_name | slugify }}">{{ section_name }}</a></li>
+      <li><a class="inline-block" href="#{{ section_name | slugify }}">{{ section_name }}</a></li>
     {% endfor %}
   </ul>
 {% endcapture %}
 
-<div class="personal-cv" markdown="0">
+<div class="personal-cv site-page" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/site-shared.css' | relative_url | bust_file_cache }}">
   <link rel="stylesheet" href="{{ '/assets/css/personal-cv.css' | relative_url | bust_file_cache }}">
-  <header class="personal-cv__header">
+  <header class="personal-cv__header site-page-header flex flex-wrap">
     <div>
       <h1>{{ cv.name | escape }}</h1>
       <p class="personal-cv__role">Undergraduate Research Assistant · NLP, RAG &amp; Multi-Agent Systems</p>
-      <ul class="personal-cv__contact" aria-label="Contact and profiles">
+      <ul class="personal-cv__contact site-list-reset flex flex-wrap" aria-label="Contact and profiles">
         {% if cv.email %}
           <li><a href="mailto:{{ cv.email | escape }}">Email</a></li>
         {% endif %}
@@ -47,7 +48,7 @@ og_image: /assets/img/profile.jpg
       {% unless pdf_url contains '://' %}
         {% assign pdf_url = pdf_url | relative_url %}
       {% endunless %}
-      <a class="personal-cv__pdf" href="{{ pdf_url | escape }}" target="_blank" rel="noopener noreferrer">View CV PDF</a>
+      <a class="personal-cv__pdf site-btn site-btn--outline" href="{{ pdf_url | escape }}" target="_blank" rel="noopener noreferrer">View CV PDF</a>
     {% endif %}
   </header>
 
@@ -56,12 +57,12 @@ og_image: /assets/img/profile.jpg
     {{ section_links }}
   </details>
 
-  <div class="personal-cv__layout">
+  <div class="personal-cv__layout grid">
     <nav class="personal-cv__toc" aria-label="CV sections">
       {{ section_links }}
     </nav>
 
-    <div class="personal-cv__sections">
+    <div class="personal-cv__sections site-divider-list">
       {% for section_name in section_names %}
         {% assign entries = cv.sections[section_name] %}
         <section id="{{ section_name | slugify }}" tabindex="-1">
@@ -69,7 +70,7 @@ og_image: /assets/img/profile.jpg
           {% case section_name %}
             {% when 'Experience', 'Education' %}
               {% for entry in entries %}
-                <div class="personal-cv__entry">
+                <div class="site-divider-item personal-cv__entry">
                   <h3>{{ entry.position | default: entry.degree | escape }}{% if entry.area %}, {{ entry.area | escape }}{% endif %}</h3>
                   <p>{{ entry.company | default: entry.institution | escape }}</p>
                   <p class="personal-cv__metadata">
@@ -90,7 +91,7 @@ og_image: /assets/img/profile.jpg
               {% endfor %}
             {% when 'Projects' %}
               {% for project in entries %}
-                <div class="personal-cv__entry">
+                <div class="site-divider-item personal-cv__entry">
                   <h3>{{ project.name | escape }}</h3>
                   {% if project.summary %}
                     <p>{{ project.summary | escape }}</p>
@@ -110,7 +111,7 @@ og_image: /assets/img/profile.jpg
             {% when 'Awards' %}
               {% assign award_years = entries | group_by_exp: 'award', 'award.date | slice: 0, 4' | sort: 'name' | reverse %}
               {% for award_year in award_years %}
-                <div class="personal-cv__entry personal-cv__award-year">
+              <div class="site-divider-item personal-cv__entry personal-cv__award-year grid">
                   <h3>{{ award_year.name | escape }}</h3>
                   <ul class="personal-cv__highlights">
                     {% for award in award_year.items %}
@@ -120,7 +121,7 @@ og_image: /assets/img/profile.jpg
                 </div>
               {% endfor %}
             {% when 'Skills' %}
-              <ul class="personal-cv__skills">
+              <ul class="personal-cv__skills site-list-reset">
                 {% for skill in entries %}
                   <li><strong>{{ skill.name | escape }}</strong> · {{ skill.keywords | join: ', ' | escape }}</li>
                 {% endfor %}

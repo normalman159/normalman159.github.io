@@ -30,18 +30,18 @@ In Vietnamese medical question answering, a model may receive the passage that s
 We adapt **Retrieval-Augmented Fine-Tuning (RAFT)** to VMHQA, a Vietnamese multiple-choice mental health QA dataset. Each training question receives two distractor passages sampled from the supporting contexts of other questions. Its own supporting passage, called the **oracle**, is included in 80% of training examples.
 
 <figure class="publication-pipeline">
-  <ol aria-label="Three stages of RAFT training">
-    <li>
+  <ol class="grid" aria-label="Three stages of RAFT training">
+    <li class="site-card">
       <strong>Construct the context</strong>
-      <span>Combine two distractors with the oracle when sampled.</span>
+      <span class="block">Combine two distractors with the oracle when sampled.</span>
     </li>
-    <li>
+    <li class="site-card">
       <strong>Generate rationales</strong>
-      <span>Give GPT-5 the question, context, and correct option.</span>
+      <span class="block">Give GPT-5 the question, context, and correct option.</span>
     </li>
-    <li>
+    <li class="site-card">
       <strong>Fine-tune with LoRA</strong>
-      <span>Train Llama-3-8B to produce the rationale and answer.</span>
+      <span class="block">Train Llama-3-8B to produce the rationale and answer.</span>
     </li>
   </ol>
   <figcaption>Training pipeline based on Sections III and IV of the paper.</figcaption>
@@ -169,7 +169,7 @@ Table III compares all eight configurations on the VMHQA test set. **R** and **P
 
 Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions, answer choices, evidence excerpts, and predictions are shown below.
 
-<section class="publication-case" aria-labelledby="mapr-over-extrapolation">
+<section class="publication-case site-card" aria-labelledby="mapr-over-extrapolation">
   <h3 id="mapr-over-extrapolation">Mitigating Over-extrapolation in Medical QA</h3>
   <p lang="vi"><strong>Việc điều trị hội chứng sợ người khác nhìn cần phải được can thiệp và điều trị như thế nào?</strong></p>
   <ol class="publication-case-options" type="A" lang="vi">
@@ -185,13 +185,13 @@ Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions
     <li><strong>Distractor 1:</strong> <q lang="vi">Các chấn động não... làm tăng nguy cơ mắc bệnh Parkinson và trầm cảm.</q></li>
     <li><strong>Distractor 2:</strong> <q lang="vi">Rối loạn tăng động giảm chú ý (ADHD)... bạn nên đưa trẻ đến gặp bác sĩ nhi khoa để được kiểm tra...</q></li>
   </ul>
-  <dl class="publication-case-predictions" aria-label="Model predictions for Figure 1">
-    <div>
+  <dl class="publication-case-predictions grid" aria-label="Model predictions for Figure 1">
+    <div class="site-card">
       <dt>Provided-Context CoT</dt>
       <dd><strong>Option D — incorrect</strong></dd>
       <dd lang="vi"><q>...cần được điều trị càng sớm càng tốt bởi các chuyên gia y tế. Tuy nhiên, văn bản không đề cập cụ thể về loại chuyên gia y tế nào nên điều trị hội chứng này... Vì vậy, chúng ta có thể kết luận rằng lựa chọn chính xác là D.</q></dd>
     </div>
-    <div>
+    <div class="site-card">
       <dt>RAFT</dt>
       <dd><strong>Option A — correct</strong></dd>
       <dd lang="vi"><q>... Câu này nêu rõ việc điều trị cần càng sớm càng tốt... Lựa chọn A khớp hoàn toàn với câu trích dẫn. Các lựa chọn B, C, D không được đề cập... Lựa chọn đúng là A.</q></dd>
@@ -200,7 +200,7 @@ Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions
   <p>The baseline extracts the timing phrase but selects a specific type of clinician. RAFT links the timing phrase to option A and rules out the clinician types absent from the passage.</p>
 </section>
 
-<section class="publication-case" aria-labelledby="mapr-context-discrimination">
+<section class="publication-case site-card" aria-labelledby="mapr-context-discrimination">
   <h3 id="mapr-context-discrimination">Internal Context Discrimination</h3>
   <p lang="vi"><strong>Endorphin có thể giúp gì trong việc vượt qua cơn nghiện?</strong></p>
   <ol class="publication-case-options" type="A" lang="vi">
@@ -212,12 +212,12 @@ Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions
   <p><strong>Gold answer:</strong> A</p>
   <h4>Provided context</h4>
   <p><strong>Oracle:</strong> <q lang="vi">...Những người bị nghiện thường thiếu endorphins và khi kích thích giải phóng hormone này có thể giúp bạn thoát khỏi nghiện ngập. [...]</q></p>
-  <dl class="publication-case-predictions" aria-label="Model predictions for Figure 2">
-    <div>
+  <dl class="publication-case-predictions grid" aria-label="Model predictions for Figure 2">
+    <div class="site-card">
       <dt>Direct fine-tuning with provided context (DSF)</dt>
       <dd><strong>Option D — incorrect</strong></dd>
     </div>
-    <div>
+    <div class="site-card">
       <dt>RAFT</dt>
       <dd><strong>Option A — correct</strong></dd>
     </div>
