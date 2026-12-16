@@ -61,7 +61,7 @@
           </div>
           <pre><code id="bibtex-code">@inproceedings{ {{- page.citation.key }},
   title     = { {{- page.title | escape -}} },
-  author    = { {{- page.authors | join: ' and ' | escape -}} },
+  author    = { {{- page.citation.authors | escape -}} },
   booktitle = { {{- page.citation.booktitle | escape -}} },
   year      = { {{- page.citation.year -}} },
   pages     = { {{- page.citation.pages -}} },
@@ -78,8 +78,9 @@
         <p>
           Layout adapted from the
           <a href="https://github.com/eliahuhorwitz/Academic-project-page-template/tree/d38af1ccae1ce82c3404d2820c4c646afd409f81">
-            Academic Project Page Template </a
-          >, based on <a href="https://nerfies.github.io/">Nerfies</a>. The adapted layout is licensed under
+            Academic Project Page Template
+          </a>
+          based on <a href="https://nerfies.github.io/">Nerfies</a>. The adapted layout is licensed under
           <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Bulma is available under the
           <a href="{{ '/assets/academic-project-page/bulma-LICENSE.txt' | relative_url }}">MIT License</a>.
         </p>

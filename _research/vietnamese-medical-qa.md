@@ -12,6 +12,7 @@ affiliations:
 venue: MAPR 2026
 citation:
   key: nhan2026retrieval
+  authors: Nhan, Tran Phuoc Thanh and Huynh, Nguyen Phu and Truong, Truong Quoc and Thin, Dang Van
   booktitle: 2026 International Conference on Multimedia Analysis and Pattern Recognition (MAPR)
   year: 2026
   pages: 19--24
