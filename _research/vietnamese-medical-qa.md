@@ -30,18 +30,18 @@ In Vietnamese medical question answering, a model may receive the passage that s
 We adapt **Retrieval-Augmented Fine-Tuning (RAFT)** to VMHQA, a Vietnamese multiple-choice mental health QA dataset. Each training question receives two distractor passages sampled from the supporting contexts of other questions. Its own supporting passage, called the **oracle**, is included in 80% of training examples.
 
 <figure class="publication-pipeline">
-  <ol aria-label="Three stages of RAFT training">
-    <li>
+  <ol class="grid" aria-label="Three stages of RAFT training">
+    <li class="site-card">
       <strong>Construct the context</strong>
-      <span>Combine two distractors with the oracle when sampled.</span>
+      <span class="block">Combine two distractors with the oracle when sampled.</span>
     </li>
-    <li>
+    <li class="site-card">
       <strong>Generate rationales</strong>
-      <span>Give GPT-5 the question, context, and correct option.</span>
+      <span class="block">Give GPT-5 the question, context, and correct option.</span>
     </li>
-    <li>
+    <li class="site-card">
       <strong>Fine-tune with LoRA</strong>
-      <span>Train Llama-3-8B to produce the rationale and answer.</span>
+      <span class="block">Train Llama-3-8B to produce the rationale and answer.</span>
     </li>
   </ol>
   <figcaption>Training pipeline based on Sections III and IV of the paper.</figcaption>
@@ -66,6 +66,161 @@ Table III of the paper reports the following test results for the Llama-3-8B bac
 
 RAFT improved Accuracy by **18.76 percentage points** over Provided-Context CoT and by **1.98 percentage points** over direct fine-tuning on the same backbone.
 
-## Case Study
+### Detailed results
 
-In the paper's first case study, the supporting passage says care should begin _càng sớm càng tốt_ (“as soon as possible”) and mentions a specialist facility in general terms. The Provided-Context baseline notices the timing phrase but chooses an option that names a specific type of clinician. RAFT selects the option supported by the timing phrase. The example illustrates how a rationale can help the model connect a quote to the answer choices.
+Table III compares all eight configurations on the VMHQA test set. **R** and **P** denote recall and precision for each answer option. All values are percentages, and bold marks the highest value in each metric column.
+
+<p class="publication-table-hint">Scroll horizontally to see all columns.</p>
+<div class="publication-table-scroll" role="region" aria-label="Detailed VMHQA results table" tabindex="0">
+  <table class="publication-results-table">
+    <caption>Overall performance on the VMHQA test set</caption>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <thead>
+      <tr>
+        <th rowspan="2" scope="col">Method</th>
+        <th rowspan="2" scope="col">Backbone</th>
+        <th colspan="2" scope="colgroup">Option A</th>
+        <th colspan="2" scope="colgroup">Option B</th>
+        <th colspan="2" scope="colgroup">Option C</th>
+        <th colspan="2" scope="colgroup">Option D</th>
+        <th rowspan="2" scope="col">Macro-F1</th>
+        <th rowspan="2" scope="col">Accuracy</th>
+      </tr>
+      <tr>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+        <th scope="col"><abbr title="Recall">R</abbr></th>
+        <th scope="col"><abbr title="Precision">P</abbr></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="publication-results-best">
+        <th scope="row">Ours (RAFT)</th>
+        <td>Llama-3-8B</td>
+        <td><strong>95.14</strong></td><td><strong>94.87</strong></td>
+        <td><strong>93.51</strong></td><td><strong>93.10</strong></td>
+        <td><strong>91.51</strong></td><td>93.27</td>
+        <td><strong>93.46</strong></td><td><strong>93.90</strong></td>
+        <td><strong>93.56</strong></td><td><strong>93.64</strong></td>
+      </tr>
+      <tr>
+        <th scope="row">DSF with provided context</th>
+        <td>Llama-3-8B</td>
+        <td>94.57</td><td>89.70</td><td>89.18</td><td>92.79</td>
+        <td>89.62</td><td>93.14</td><td>91.59</td><td>92.45</td>
+        <td>91.59</td><td>91.66</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th rowspan="3" scope="rowgroup">Provided-Context baseline</th>
+        <td>Llama-3-8B</td>
+        <td>79.71</td><td>82.79</td><td>72.73</td><td>80.00</td>
+        <td>77.36</td><td>89.62</td><td>66.82</td><td>84.12</td>
+        <td>78.73</td><td>74.88</td>
+      </tr>
+      <tr>
+        <td>Llama-3-70B</td>
+        <td>90.86</td><td>82.17</td><td>87.45</td><td>83.13</td>
+        <td>81.60</td><td><strong>95.58</strong></td><td>84.11</td><td>92.31</td>
+        <td>86.90</td><td>86.96</td>
+      </tr>
+      <tr>
+        <td>Gemma-2-9B</td>
+        <td>57.43</td><td>93.49</td><td>57.58</td><td>79.17</td>
+        <td>57.08</td><td>70.76</td><td>51.40</td><td>78.01</td>
+        <td>65.75</td><td>56.11</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th rowspan="3" scope="rowgroup">Zero-Context baseline</th>
+        <td>Llama-3-8B</td>
+        <td>80.00</td><td>73.49</td><td>67.97</td><td>70.40</td>
+        <td>70.75</td><td>72.82</td><td>67.29</td><td>80.45</td>
+        <td>72.71</td><td>72.59</td>
+      </tr>
+      <tr>
+        <td>Llama-3-70B</td>
+        <td>91.14</td><td>79.55</td><td>77.92</td><td>81.45</td>
+        <td>77.36</td><td>89.62</td><td>79.44</td><td>88.54</td>
+        <td>82.85</td><td>82.72</td>
+      </tr>
+      <tr>
+        <td>Gemma-2-9B</td>
+        <td>55.43</td><td>79.18</td><td>68.40</td><td>73.15</td>
+        <td>72.64</td><td>53.66</td><td>74.30</td><td>77.18</td>
+        <td>68.34</td><td>66.04</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Qualitative Analysis and Case Study
+
+Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions, answer choices, evidence excerpts, and predictions are shown below.
+
+<section class="publication-case site-card" aria-labelledby="mapr-over-extrapolation">
+  <h3 id="mapr-over-extrapolation">Mitigating Over-extrapolation in Medical QA</h3>
+  <p lang="vi"><strong>Việc điều trị hội chứng sợ người khác nhìn cần phải được can thiệp và điều trị như thế nào?</strong></p>
+  <ol class="publication-case-options" type="A" lang="vi">
+    <li>càng sớm càng tốt để tránh các hệ lụy xấu có thể xuất hiện.</li>
+    <li>điều trị từ bác sỹ y khoa.</li>
+    <li>điều trị từ bác sỹ tâm thần.</li>
+    <li>điều trị từ bác sỹ tâm lý.</li>
+  </ol>
+  <p><strong>Gold answer:</strong> A</p>
+  <h4>Provided context</h4>
+  <ul>
+    <li><strong>Oracle:</strong> <q lang="vi">Việc điều trị... cần phải được can thiệp và điều trị càng sớm càng tốt để tránh các hệ lụy xấu... gia đình tốt nhất nên đưa bệnh nhân đến các cơ sở y tế chuyên khoa...</q></li>
+    <li><strong>Distractor 1:</strong> <q lang="vi">Các chấn động não... làm tăng nguy cơ mắc bệnh Parkinson và trầm cảm.</q></li>
+    <li><strong>Distractor 2:</strong> <q lang="vi">Rối loạn tăng động giảm chú ý (ADHD)... bạn nên đưa trẻ đến gặp bác sĩ nhi khoa để được kiểm tra...</q></li>
+  </ul>
+  <dl class="publication-case-predictions grid" aria-label="Model predictions for Figure 1">
+    <div class="site-card">
+      <dt>Provided-Context CoT</dt>
+      <dd><strong>Option D — incorrect</strong></dd>
+      <dd lang="vi"><q>...cần được điều trị càng sớm càng tốt bởi các chuyên gia y tế. Tuy nhiên, văn bản không đề cập cụ thể về loại chuyên gia y tế nào nên điều trị hội chứng này... Vì vậy, chúng ta có thể kết luận rằng lựa chọn chính xác là D.</q></dd>
+    </div>
+    <div class="site-card">
+      <dt>RAFT</dt>
+      <dd><strong>Option A — correct</strong></dd>
+      <dd lang="vi"><q>... Câu này nêu rõ việc điều trị cần càng sớm càng tốt... Lựa chọn A khớp hoàn toàn với câu trích dẫn. Các lựa chọn B, C, D không được đề cập... Lựa chọn đúng là A.</q></dd>
+    </div>
+  </dl>
+  <p>The baseline extracts the timing phrase but selects a specific type of clinician. RAFT links the timing phrase to option A and rules out the clinician types absent from the passage.</p>
+</section>
+
+<section class="publication-case site-card" aria-labelledby="mapr-context-discrimination">
+  <h3 id="mapr-context-discrimination">Internal Context Discrimination</h3>
+  <p lang="vi"><strong>Endorphin có thể giúp gì trong việc vượt qua cơn nghiện?</strong></p>
+  <ol class="publication-case-options" type="A" lang="vi">
+    <li>Giúp người nghiện thoát khỏi nghiện ngập.</li>
+    <li>Làm tăng cường cảm giác nghiện.</li>
+    <li>Gây ra cơn nghiện mới.</li>
+    <li>Vô hiệu hóa cơn nghiện tạm thời.</li>
+  </ol>
+  <p><strong>Gold answer:</strong> A</p>
+  <h4>Provided context</h4>
+  <p><strong>Oracle:</strong> <q lang="vi">...Những người bị nghiện thường thiếu endorphins và khi kích thích giải phóng hormone này có thể giúp bạn thoát khỏi nghiện ngập. [...]</q></p>
+  <dl class="publication-case-predictions grid" aria-label="Model predictions for Figure 2">
+    <div class="site-card">
+      <dt>Direct fine-tuning with provided context (DSF)</dt>
+      <dd><strong>Option D — incorrect</strong></dd>
+    </div>
+    <div class="site-card">
+      <dt>RAFT</dt>
+      <dd><strong>Option A — correct</strong></dd>
+    </div>
+  </dl>
+  <p>RAFT selects the option that matches <q lang="vi">thoát khỏi nghiện ngập</q>. The DSF baseline instead selects the option that describes a temporary effect.</p>
+</section>

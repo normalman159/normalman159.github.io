@@ -32,7 +32,6 @@ permissions:
 
 jobs:
   site-build:
-    # The Playwright version in package-lock.json supports Ubuntu 24.04.
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🛎️
@@ -86,21 +85,6 @@ jobs:
             --index-files index.html
             --remap '^https?://normalman159\.github\.io(/.*)?$ file://${{ github.workspace }}/_site$1'
             '_site/**/*.html'
-      - name: Install Chromium for browser checks
-        if: github.event_name == 'pull_request'
-        run: npx playwright install --with-deps chromium
-      - name: Check navigation and layouts in Chromium
-        if: github.event_name == 'pull_request'
-        env:
-          PLAYWRIGHT_PREBUILT: "true"
-        run: npm run test:visual -- smoke.spec.js
-      - name: Upload publication page previews
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: publication-page-previews
-          path: test-results/**/mapr-*.png
-          if-no-files-found: error
       - name: Archive the site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |

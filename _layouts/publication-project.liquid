@@ -1,15 +1,16 @@
 ---
 layout: default
 ---
+<link rel="stylesheet" href="{{ '/assets/css/site-shared.css' | relative_url | bust_file_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/publication-project.css' | relative_url | bust_file_cache }}">
 <script src="{{ '/assets/js/publication-project.js' | relative_url | bust_file_cache }}" defer></script>
 
-<div class="publication-project">
+<div class="publication-project site-page">
   <header class="publication-header">
-    <a class="publication-nav" href="{{ '/publications/' | relative_url }}">← Back to Publications</a>
+    <a class="publication-nav block" href="{{ '/publications/' | relative_url }}">← Back to Publications</a>
     <h1 class="publication-title">{{ page.title | escape }}</h1>
     {% assign has_equal_contribution = false %}
-    <ul class="publication-authors" role="list" aria-label="Authors">
+    <ul class="publication-authors site-list-reset flex flex-wrap" role="list" aria-label="Authors">
       {% for author in page.authors %}
         {% assign author_name = author.name | default: author %}
         <li>
@@ -35,25 +36,47 @@ layout: default
     {% if has_equal_contribution %}
       <p class="publication-equal-contribution"><sup aria-hidden="true">*</sup>Indicates Equal Contribution</p>
     {% endif %}
-    <div class="publication-links" aria-label="Paper resources" role="group">
-      <a class="publication-action" href="https://doi.org/{{ page.citation.doi | escape }}">Paper</a>
+    <div class="publication-links flex flex-wrap" aria-label="Paper resources" role="group">
+      <a class="publication-action site-btn site-btn--outline" href="https://doi.org/{{ page.citation.doi | escape }}">Paper</a>
       {% for resource in page.resources %}
         {% if resource.url and resource.label %}
-          <a class="publication-action" href="{{ resource.url | relative_url }}">{{ resource.label | escape }}</a>
+          <a class="publication-action site-btn site-btn--outline" href="{{ resource.url | relative_url }}">{{ resource.label | escape }}</a>
         {% endif %}
       {% endfor %}
-      <a class="publication-action" href="#bibtex">Cite</a>
+      <a class="publication-action site-btn site-btn--outline" href="#bibtex">Cite</a>
     </div>
   </header>
+
+  {% if page.teaser_image or page.teaser_video %}
+    <figure class="publication-teaser">
+      {% if page.teaser_video %}
+        <video controls playsinline preload="metadata"{% if page.teaser_poster %} poster="{{ page.teaser_poster | relative_url }}"{% endif %}>
+          <source src="{{ page.teaser_video | relative_url }}" type="video/mp4">
+        </video>
+      {% else %}
+        <img src="{{ page.teaser_image | relative_url }}" alt="{{ page.teaser_alt | default: page.title | escape }}" fetchpriority="high">
+      {% endif %}
+      {% if page.teaser_caption %}
+        <figcaption>{{ page.teaser_caption | escape }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+
+  {% if page.description %}
+    <section class="publication-abstract" aria-labelledby="publication-abstract-title">
+      <h2 id="publication-abstract-title" class="publication-section-title">Abstract</h2>
+      <p>{{ page.description | escape }}</p>
+    </section>
+  {% endif %}
 
   <article class="publication-content">
     {{ content }}
   </article>
 
-  <section class="publication-citation" id="bibtex" aria-labelledby="bibtex-heading">
-    <div class="publication-citation-header">
+  <section class="publication-citation site-divider" id="bibtex" aria-labelledby="bibtex-heading">
+    <div class="publication-citation-header flex">
       <h2 id="bibtex-heading">BibTeX</h2>
-      <button class="publication-action" type="button" data-copy-bibtex hidden>Copy BibTeX</button>
+      <button class="publication-action site-btn site-btn--outline" type="button" data-copy-bibtex hidden>Copy BibTeX</button>
     </div>
     <pre><code id="bibtex-code">@inproceedings{ {{- page.citation.key }},
   title     = { {{- page.title | escape -}} },
