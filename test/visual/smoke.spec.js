@@ -39,13 +39,19 @@ for (const { path, content } of mainPages) {
 test("opens the MAPR publication project and copies its citation", async ({ page, context }, testInfo) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/publications/");
+  const headingFont = await page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily);
+  const bodyFont = await page.locator("body").evaluate((body) => getComputedStyle(body).fontFamily);
+  const footerText = await page.getByRole("contentinfo").innerText();
   const entry = page.locator('[id="nhan2026retrieval"]');
   await expect(entry.getByRole("link", { name: "Paper", exact: true })).toHaveAttribute("href", "https://doi.org/10.1109/mapr72750.2026.11685790");
   await entry.getByRole("link", { name: "Website", exact: true }).click();
 
   await expect(page).toHaveURL(/\/research\/vietnamese-medical-qa\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Reasoning Distillation");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-weight", "800");
+  await expect(page.locator("#navbar")).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toHaveText(footerText);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-family", headingFont);
+  await expect(page.locator(".publication-content p").first()).toHaveCSS("font-family", bodyFont);
   await expect(page.getByRole("list", { name: "Three stages of RAFT training" })).toHaveCSS("display", "grid");
   await expect(page.getByRole("table")).toContainText("93.64%");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);

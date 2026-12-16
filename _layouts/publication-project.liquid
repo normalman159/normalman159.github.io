@@ -1,65 +1,43 @@
-<!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page.title | escape }}</title>
-    <meta name="description" content="{{ page.description | escape }}">
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ page.title | escape }}">
-    <meta property="og:description" content="{{ page.description | escape }}">
-    <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="{{ '/assets/academic-project-page/bulma.min.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/academic-project-page/index.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/publication-project.css' | relative_url }}">
-    <script src="{{ '/assets/js/publication-project.js' | relative_url }}" defer></script>
-  </head>
-  <body class="publication-project">
-    <header class="hero publication-header">
-      <div class="container is-max-desktop publication-nav">
-        <a href="{{ '/publications/' | relative_url }}">← Back to Publications</a>
-      </div>
-      <div class="hero-body has-text-centered">
-        <div class="container is-max-desktop">
-          <h1 class="title is-1 publication-title">{{ page.title | escape }}</h1>
-          <ul class="publication-authors is-size-5" aria-label="Authors">
-            {% for author in page.authors %}
-              <li class="author-block">{{ author | escape }}</li>
-            {% endfor %}
-          </ul>
-          {% for affiliation in page.affiliations %}
-            <p class="publication-affiliation">{{ affiliation | escape }}</p>
-          {% endfor %}
-          <p class="publication-venue">{{ page.venue | escape }}</p>
-          <div class="publication-links" aria-label="Paper resources" role="group">
-            <a class="button is-rounded is-dark" href="https://doi.org/{{ page.citation.doi | escape }}">Paper</a>
-            {% for resource in page.resources %}
-              {% if resource.url and resource.label %}
-                <a class="button is-rounded is-dark" href="{{ resource.url | relative_url }}">{{ resource.label | escape }}</a>
-              {% endif %}
-            {% endfor %}
-            <a class="button is-rounded is-dark" href="#bibtex">Cite</a>
-          </div>
-        </div>
-      </div>
-    </header>
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/publication-project.css' | relative_url | bust_file_cache }}">
+<script src="{{ '/assets/js/publication-project.js' | relative_url | bust_file_cache }}" defer></script>
 
-    <main>
-      <div class="section publication-body">
-        <article class="container is-max-desktop content publication-content">
-          {{ content }}
-        </article>
-      </div>
+<div class="publication-project">
+  <header class="publication-header">
+    <a class="publication-nav" href="{{ '/publications/' | relative_url }}">← Back to Publications</a>
+    <h1 class="publication-title">{{ page.title | escape }}</h1>
+    <ul class="publication-authors" aria-label="Authors">
+      {% for author in page.authors %}
+        <li>{{ author | escape }}</li>
+      {% endfor %}
+    </ul>
+    {% for affiliation in page.affiliations %}
+      <p class="publication-affiliation">{{ affiliation | escape }}</p>
+    {% endfor %}
+    <p class="publication-venue">{{ page.venue | escape }}</p>
+    <div class="publication-links" aria-label="Paper resources" role="group">
+      <a class="publication-action" href="https://doi.org/{{ page.citation.doi | escape }}">Paper</a>
+      {% for resource in page.resources %}
+        {% if resource.url and resource.label %}
+          <a class="publication-action" href="{{ resource.url | relative_url }}">{{ resource.label | escape }}</a>
+        {% endif %}
+      {% endfor %}
+      <a class="publication-action" href="#bibtex">Cite</a>
+    </div>
+  </header>
 
-      <section class="section publication-citation" id="bibtex" aria-labelledby="bibtex-heading">
-        <div class="container is-max-desktop content">
-          <div class="bibtex-header">
-            <h2 class="title is-3" id="bibtex-heading">BibTeX</h2>
-            <button class="copy-bibtex-btn" type="button" data-copy-bibtex hidden>Copy BibTeX</button>
-          </div>
-          <pre><code id="bibtex-code">@inproceedings{ {{- page.citation.key }},
+  <article class="publication-content">
+    {{ content }}
+  </article>
+
+  <section class="publication-citation" id="bibtex" aria-labelledby="bibtex-heading">
+    <div class="publication-citation-header">
+      <h2 id="bibtex-heading">BibTeX</h2>
+      <button class="publication-action" type="button" data-copy-bibtex hidden>Copy BibTeX</button>
+    </div>
+    <pre><code id="bibtex-code">@inproceedings{ {{- page.citation.key }},
   title     = { {{- page.title | escape -}} },
   author    = { {{- page.citation.authors | escape -}} },
   booktitle = { {{- page.citation.booktitle | escape -}} },
@@ -68,23 +46,11 @@
   publisher = { {{- page.citation.publisher | escape -}} },
   doi       = { {{- page.citation.doi -}} }
 }</code></pre>
-          <p class="publication-copy-status" role="status"></p>
-        </div>
-      </section>
-    </main>
+    <p class="publication-copy-status" role="status"></p>
+  </section>
 
-    <footer class="footer publication-footer">
-      <div class="container is-max-desktop content">
-        <p>
-          Layout adapted from the
-          <a href="https://github.com/eliahuhorwitz/Academic-project-page-template/tree/d38af1ccae1ce82c3404d2820c4c646afd409f81">
-            Academic Project Page Template
-          </a>
-          based on <a href="https://nerfies.github.io/">Nerfies</a>. The adapted layout is licensed under
-          <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Bulma is available under the
-          <a href="{{ '/assets/academic-project-page/bulma-LICENSE.txt' | relative_url }}">MIT License</a>.
-        </p>
-      </div>
-    </footer>
-  </body>
-</html>
+  <p class="publication-attribution">
+    Page design adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> under
+    <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  </p>
+</div>
