@@ -58,6 +58,12 @@ test("opens the MAPR publication project and copies its citation", async ({ page
   await expect(page.getByText("Indicates Equal Contribution")).toHaveCount(0);
   await expect(page.getByRole("list", { name: "Three stages of RAFT training" })).toHaveCSS("display", "grid");
   await expect(page.getByRole("table")).toContainText("93.64%");
+  await expect(page.getByRole("heading", { name: "Qualitative Analysis and Case Study", exact: true })).toBeVisible();
+  const overExtrapolation = page.getByRole("region", { name: "Mitigating Over-extrapolation in Medical QA" });
+  const discrimination = page.getByRole("region", { name: "Internal Context Discrimination" });
+  await expect(overExtrapolation.getByText("Option D — incorrect", { exact: true })).toBeVisible();
+  await expect(overExtrapolation.getByText("Option A — correct", { exact: true })).toBeVisible();
+  await expect(discrimination.getByText("Option A — correct", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 
   await page.getByRole("link", { name: "Cite", exact: true }).click();

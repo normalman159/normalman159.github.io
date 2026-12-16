@@ -66,6 +66,62 @@ Table III of the paper reports the following test results for the Llama-3-8B bac
 
 RAFT improved Accuracy by **18.76 percentage points** over Provided-Context CoT and by **1.98 percentage points** over direct fine-tuning on the same backbone.
 
-## Case Study
+## Qualitative Analysis and Case Study
 
-In the paper's first case study, the supporting passage says care should begin _càng sớm càng tốt_ (“as soon as possible”) and mentions a specialist facility in general terms. The Provided-Context baseline notices the timing phrase but chooses an option that names a specific type of clinician. RAFT selects the option supported by the timing phrase. The example illustrates how a rationale can help the model connect a quote to the answer choices.
+Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions, answer choices, evidence excerpts, and predictions are shown below.
+
+<section class="publication-case" aria-labelledby="mapr-over-extrapolation">
+  <h3 id="mapr-over-extrapolation">Mitigating Over-extrapolation in Medical QA</h3>
+  <p lang="vi"><strong>Việc điều trị hội chứng sợ người khác nhìn cần phải được can thiệp và điều trị như thế nào?</strong></p>
+  <ol class="publication-case-options" type="A" lang="vi">
+    <li>càng sớm càng tốt để tránh các hệ lụy xấu có thể xuất hiện.</li>
+    <li>điều trị từ bác sỹ y khoa.</li>
+    <li>điều trị từ bác sỹ tâm thần.</li>
+    <li>điều trị từ bác sỹ tâm lý.</li>
+  </ol>
+  <p><strong>Gold answer:</strong> A</p>
+  <h4>Provided context</h4>
+  <ul>
+    <li><strong>Oracle:</strong> <q lang="vi">Việc điều trị... cần phải được can thiệp và điều trị càng sớm càng tốt để tránh các hệ lụy xấu... gia đình tốt nhất nên đưa bệnh nhân đến các cơ sở y tế chuyên khoa...</q></li>
+    <li><strong>Distractor 1:</strong> <q lang="vi">Các chấn động não... làm tăng nguy cơ mắc bệnh Parkinson và trầm cảm.</q></li>
+    <li><strong>Distractor 2:</strong> <q lang="vi">Rối loạn tăng động giảm chú ý (ADHD)... bạn nên đưa trẻ đến gặp bác sĩ nhi khoa để được kiểm tra...</q></li>
+  </ul>
+  <dl class="publication-case-predictions" aria-label="Model predictions for Figure 1">
+    <div>
+      <dt>Provided-Context CoT</dt>
+      <dd><strong>Option D — incorrect</strong></dd>
+      <dd lang="vi"><q>...cần được điều trị càng sớm càng tốt bởi các chuyên gia y tế. Tuy nhiên, văn bản không đề cập cụ thể về loại chuyên gia y tế nào nên điều trị hội chứng này... Vì vậy, chúng ta có thể kết luận rằng lựa chọn chính xác là D.</q></dd>
+    </div>
+    <div>
+      <dt>RAFT</dt>
+      <dd><strong>Option A — correct</strong></dd>
+      <dd lang="vi"><q>... Câu này nêu rõ việc điều trị cần càng sớm càng tốt... Lựa chọn A khớp hoàn toàn với câu trích dẫn. Các lựa chọn B, C, D không được đề cập... Lựa chọn đúng là A.</q></dd>
+    </div>
+  </dl>
+  <p>The baseline extracts the timing phrase but selects a specific type of clinician. RAFT links the timing phrase to option A and rules out the clinician types absent from the passage.</p>
+</section>
+
+<section class="publication-case" aria-labelledby="mapr-context-discrimination">
+  <h3 id="mapr-context-discrimination">Internal Context Discrimination</h3>
+  <p lang="vi"><strong>Endorphin có thể giúp gì trong việc vượt qua cơn nghiện?</strong></p>
+  <ol class="publication-case-options" type="A" lang="vi">
+    <li>Giúp người nghiện thoát khỏi nghiện ngập.</li>
+    <li>Làm tăng cường cảm giác nghiện.</li>
+    <li>Gây ra cơn nghiện mới.</li>
+    <li>Vô hiệu hóa cơn nghiện tạm thời.</li>
+  </ol>
+  <p><strong>Gold answer:</strong> A</p>
+  <h4>Provided context</h4>
+  <p><strong>Oracle:</strong> <q lang="vi">...Những người bị nghiện thường thiếu endorphins và khi kích thích giải phóng hormone này có thể giúp bạn thoát khỏi nghiện ngập. [...]</q></p>
+  <dl class="publication-case-predictions" aria-label="Model predictions for Figure 2">
+    <div>
+      <dt>Direct fine-tuning with provided context (DSF)</dt>
+      <dd><strong>Option D — incorrect</strong></dd>
+    </div>
+    <div>
+      <dt>RAFT</dt>
+      <dd><strong>Option A — correct</strong></dd>
+    </div>
+  </dl>
+  <p>RAFT selects the option that matches <q lang="vi">thoát khỏi nghiện ngập</q>. The DSF baseline instead selects the option that describes a temporary effect.</p>
+</section>
