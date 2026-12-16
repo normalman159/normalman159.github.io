@@ -40,8 +40,8 @@ test("opens the MAPR publication project and copies its citation", async ({ page
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/publications/");
   const entry = page.locator('[id="nhan2026retrieval"]');
-  await expect(entry.getByRole("button", { name: "HTML", exact: true })).toHaveAttribute("href", "https://doi.org/10.1109/mapr72750.2026.11685790");
-  await entry.getByRole("button", { name: "Website", exact: true }).click();
+  await expect(entry.getByRole("link", { name: "Paper", exact: true })).toHaveAttribute("href", "https://doi.org/10.1109/mapr72750.2026.11685790");
+  await entry.getByRole("link", { name: "Website", exact: true }).click();
 
   await expect(page).toHaveURL(/\/research\/vietnamese-medical-qa\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Reasoning Distillation");
