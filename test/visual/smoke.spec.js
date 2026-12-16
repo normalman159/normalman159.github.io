@@ -35,3 +35,37 @@ for (const { path, content } of mainPages) {
     await expect(page.locator(content)).toBeVisible();
   });
 }
+
+test("opens the MAPR publication project and copies its citation", async ({ page, context }, testInfo) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/publications/");
+  const entry = page.locator('[id="nhan2026retrieval"]');
+  await expect(entry.getByRole("link", { name: "Paper", exact: true })).toHaveAttribute("href", "https://doi.org/10.1109/mapr72750.2026.11685790");
+  await entry.getByRole("link", { name: "Website", exact: true }).click();
+
+  await expect(page).toHaveURL(/\/research\/vietnamese-medical-qa\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Reasoning Distillation");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-weight", "800");
+  await expect(page.getByRole("list", { name: "Three stages of RAFT training" })).toHaveCSS("display", "grid");
+  await expect(page.getByRole("table")).toContainText("93.64%");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+
+  await page.getByRole("link", { name: "Cite", exact: true }).click();
+  await expect(page).toHaveURL(/#bibtex$/);
+  const copyButton = page.getByRole("button", { name: "Copy BibTeX" });
+  await copyButton.focus();
+  await copyButton.press("Enter");
+  await expect(page.getByRole("status")).toHaveText("BibTeX copied.");
+  const citation = await page.evaluate(() => navigator.clipboard.readText());
+  expect(citation).toContain("@inproceedings{nhan2026retrieval,");
+  expect(citation).toContain("author    = {Nhan, Tran Phuoc Thanh and Huynh, Nguyen Phu and Truong, Truong Quoc and Thin, Dang Van}");
+  expect(citation).toContain("doi       = {10.1109/mapr72750.2026.11685790}");
+  await page.screenshot({ path: testInfo.outputPath(`mapr-${testInfo.project.name}.png`), fullPage: true, animations: "disabled" });
+
+  await page.getByRole("link", { name: "Back to Publications" }).click();
+  await expect(page).toHaveURL(/\/publications\/$/);
+
+  await page.goto("/research/");
+  await page.getByRole("link", { name: "Vietnamese Medical Question Answering", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Reasoning Distillation");
+});

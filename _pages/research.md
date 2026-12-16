@@ -36,7 +36,7 @@ og_image: /assets/img/profile.jpg
         <h3>NLP and Generative AI Applications</h3>
         <p>How can we adapt and evaluate language models for specific tasks and languages?</p>
         <p class="research-overview__methods">LoRA fine-tuning · Task-level evaluation</p>
-        <a href="{{ '/publications/' | relative_url }}#nhan2026retrieval">Read the Medical QA paper</a>
+        <a href="{{ '/research/vietnamese-medical-qa/' | relative_url }}">Explore the Medical QA study</a>
       </article>
     </div>
   </section>
@@ -46,7 +46,7 @@ og_image: /assets/img/profile.jpg
     <div class="research-overview__work">
       <article>
         <p class="research-overview__venue">MAPR 2026</p>
-        <h3><a href="{{ '/publications/' | relative_url }}#nhan2026retrieval">Vietnamese Medical Question Answering</a></h3>
+        <h3><a href="{{ '/research/vietnamese-medical-qa/' | relative_url }}">Vietnamese Medical Question Answering</a></h3>
         <p>A study of retrieval-augmented fine-tuning and reasoning distillation for Vietnamese medical QA.</p>
       </article>
       <article>
