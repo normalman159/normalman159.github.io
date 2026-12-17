@@ -105,7 +105,7 @@ og_image: /assets/img/profile.jpg
 <section class="publication-index site-page" aria-labelledby="selected-works-title" markdown="0">
   <link rel="stylesheet" href="{{ '/assets/css/publication-index.css' | relative_url | bust_file_cache }}">
   <script src="{{ '/assets/js/publication-index.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <header class="publication-index__header site-page-header flex flex-wrap">
+  <header class="publication-index__header site-page-header">
     <h2 id="selected-works-title">Selected Works</h2>
     <a href="{{ '/publications/' | relative_url }}">All publications</a>
   </header>

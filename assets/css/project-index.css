@@ -10,6 +10,7 @@
 }
 
 .project-index__item--featured {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   align-items: center;
@@ -39,6 +40,8 @@
 }
 
 .project-index__links {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 1rem;
   margin: 0.85rem 0 0;
