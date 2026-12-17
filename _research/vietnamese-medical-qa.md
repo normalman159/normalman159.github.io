@@ -30,7 +30,7 @@ In Vietnamese medical question answering, a model may receive the passage that s
 We adapt **Retrieval-Augmented Fine-Tuning (RAFT)** to VMHQA, a Vietnamese multiple-choice mental health QA dataset. Each training question receives two distractor passages sampled from the supporting contexts of other questions. Its own supporting passage, called the **oracle**, is included in 80% of training examples.
 
 <figure class="publication-pipeline">
-  <ol class="grid" aria-label="Three stages of RAFT training">
+  <ol aria-label="Three stages of RAFT training">
     <li class="site-card">
       <strong>Construct the context</strong>
       <span class="block">Combine two distractors with the oracle when sampled.</span>
@@ -70,7 +70,7 @@ RAFT improved Accuracy by **18.76 percentage points** over Provided-Context CoT 
 
 Table III compares all eight configurations on the VMHQA test set. **R** and **P** denote recall and precision for each answer option. All values are percentages, and bold marks the highest value in each metric column.
 
-<p class="publication-table-hint">Scroll horizontally to see all columns.</p>
+<p class="publication-table-hint" hidden>Scroll horizontally to see all columns.</p>
 <div class="publication-table-scroll" role="region" aria-label="Detailed VMHQA results table" tabindex="0">
   <table class="publication-results-table">
     <caption>Overall performance on the VMHQA test set</caption>
@@ -185,7 +185,7 @@ Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions
     <li><strong>Distractor 1:</strong> <q lang="vi">Các chấn động não... làm tăng nguy cơ mắc bệnh Parkinson và trầm cảm.</q></li>
     <li><strong>Distractor 2:</strong> <q lang="vi">Rối loạn tăng động giảm chú ý (ADHD)... bạn nên đưa trẻ đến gặp bác sĩ nhi khoa để được kiểm tra...</q></li>
   </ul>
-  <dl class="publication-case-predictions grid" aria-label="Model predictions for Figure 1">
+  <dl class="publication-case-predictions" aria-label="Model predictions for Figure 1">
     <div class="site-card">
       <dt>Provided-Context CoT</dt>
       <dd><strong>Option D — incorrect</strong></dd>
@@ -212,7 +212,7 @@ Figures 1 and 2 compare RAFT with two baselines on VMHQA examples. The questions
   <p><strong>Gold answer:</strong> A</p>
   <h4>Provided context</h4>
   <p><strong>Oracle:</strong> <q lang="vi">...Những người bị nghiện thường thiếu endorphins và khi kích thích giải phóng hormone này có thể giúp bạn thoát khỏi nghiện ngập. [...]</q></p>
-  <dl class="publication-case-predictions grid" aria-label="Model predictions for Figure 2">
+  <dl class="publication-case-predictions" aria-label="Model predictions for Figure 2">
     <div class="site-card">
       <dt>Direct fine-tuning with provided context (DSF)</dt>
       <dd><strong>Option D — incorrect</strong></dd>
