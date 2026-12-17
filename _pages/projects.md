@@ -16,8 +16,9 @@ og_image: /assets/img/profile.jpg
 
 {% for project in sorted_projects %}
 {% assign project_image = project.img | default: '' %}
+
 <article
-      class="site-divider-item project-index__item{% if forloop.first %} site-card grid project-index__item--featured{% if project_image != '' %} project-index__item--with-preview{% endif %}{% endif %}"
+      class="site-divider-item project-index__item{% if forloop.first %} site-card project-index__item--featured{% if project_image != '' %} project-index__item--with-preview{% endif %}{% endif %}"
       aria-labelledby="project-{{ forloop.index }}"
     >
 <div>
@@ -29,7 +30,7 @@ og_image: /assets/img/profile.jpg
 {% if project.contribution %}
 <p><strong>My contribution.</strong> {{ project.contribution | escape }}</p>
 {% endif %}
-<ul class="project-index__links site-list-reset flex flex-wrap" aria-label="Links for {{ project.title | escape }}">
+<ul class="project-index__links site-list-reset" aria-label="Links for {{ project.title | escape }}">
 {% if project.demo_url %}
 <li><a class="project-index__primary site-btn site-btn--outline" href="{{ project.demo_url | escape }}">Watch demo</a></li>
 <li>

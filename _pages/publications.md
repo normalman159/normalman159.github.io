@@ -13,14 +13,14 @@ og_image: /assets/img/profile.jpg
   <link rel="stylesheet" href="{{ '/assets/css/publication-index.css' | relative_url | bust_file_cache }}">
   <script src="{{ '/assets/js/publication-index.js' | relative_url | bust_file_cache }}" type="module"></script>
 
-  <header class="publication-index__header site-page-header flex flex-wrap">
+  <header class="publication-index__header site-page-header">
     <h1>Publications</h1>
     {% if site.data.socials.scholar_userid %}
       <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid | url_encode }}">Google Scholar</a>
     {% endif %}
   </header>
 
-  <div class="publication-index__filter grid">
+  <div class="publication-index__filter">
     {% if site.bib_search %}
       <label for="bibsearch">Filter publications</label>
       {% include bib_search.liquid %}

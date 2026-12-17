@@ -8,6 +8,8 @@
 }
 
 .publication-index .publication-index__header {
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.35rem 1.5rem;
@@ -29,6 +31,7 @@
 }
 
 .publication-index .publication-index__filter {
+  display: grid;
   gap: 0.35rem;
   margin: 1rem 0;
 }
