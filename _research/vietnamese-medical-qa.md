@@ -2,6 +2,7 @@
 layout: publication-project
 title: Retrieval-Augmented Fine-Tuning with Reasoning Distillation for Vietnamese Medical Question Answering
 description: Reasoning distillation helps Llama-3-8B use evidence in Vietnamese medical multiple-choice questions when the supplied context also contains distractors.
+abstract: 'Medical question answering (QA) plays a crucial role in clinical decision support, yet robust performance requires models to effectively distinguish relevant evidence from topically similar distractors within retrieved contexts. Existing Vietnamese medical QA benchmarks, however, focus exclusively on zero-shot evaluation, leaving this capability underexplored. In this work, we propose a retrieval-augmented fine-tuning (RAFT) pipeline for Vietnamese medical QA that explicitly teaches models to filter distractors and extract clinically relevant evidence. Our approach distills Chain-of-Thought (CoT) rationales from a large language model into a smaller model via Low-Rank Adaptation (LoRA), using oracle-and-distractor contexts constructed from VMHQA. To enable precise evaluation of reading comprehension independent of retrieval quality, we further introduce a fixed oracle-context protocol that isolates context utilization ability. Experimental results show that our fine-tuned LLaMA-3-8B achieves 93.64% accuracy and 93.56% macro-F1, outperforming the provided-context baseline by 18.76% and surpassing zeroshot LLaMA-3-70B. Evaluated under these optimal evidence conditions, our model demonstrates reasoning capabilities highly competitive with prior results on VMHQA, including fine-tuned GPT-4o (90.10%). Qualitative analysis further indicates that CoT distillation reduces context-induced hallucinations and improves robustness to distractors.'
 authors:
   - name: Tran Phuoc Thanh Nhan
     url: /
@@ -10,7 +11,7 @@ authors:
   - name: Dang Van Thin
 affiliations:
   - University of Information Technology, Vietnam National University Ho Chi Minh City
-venue: MAPR 2026
+venue: 2026 International Conference on Multimedia Analysis and Pattern Recognition (MAPR).
 citation:
   key: nhan2026retrieval
   authors: Nhan, Tran Phuoc Thanh and Huynh, Nguyen Phu and Truong, Truong Quoc and Thin, Dang Van
@@ -47,11 +48,66 @@ We adapt **Retrieval-Augmented Fine-Tuning (RAFT)** to VMHQA, a Vietnamese multi
   <figcaption>Training pipeline based on Sections III and IV of the paper.</figcaption>
 </figure>
 
-GPT-5 sees the same question and passages as the student, plus the correct answer. Its rationale identifies the relevant evidence when present and acknowledges when it is missing. Llama-3-8B learns to generate the rationale and answer, with the training loss applied to those outputs.
+### Training context construction
 
-## Evaluation
+Each VMHQA training example consists of a question $$q$$, a context $$C$$, a reasoning rationale $$r$$, and the correct option $$a \in \{A,B,C,D\}$$. For each question, we sample two supporting passages from other questions as distractors. We include the question’s own supporting passage $$d^*$$, called the *oracle*, with probability $$p=0.8$$:
 
-On the **1,007 VMHQA test questions**, each context-based method receives the same three passages for a given question: one oracle and two sampled distractors. This fixed oracle-context protocol measures how well the models use supplied evidence under the same conditions. The zero-context baseline answers from the question alone.
+$$
+C =
+\begin{cases}
+\{d^*\} \cup D_{\mathrm{dist}}, & \text{with probability } p,\\
+D_{\mathrm{dist}}, & \text{with probability } 1-p.
+\end{cases}
+$$
+
+When the oracle is present, the model learns to identify and use the supporting evidence among the distractors. When the context contains only distractors, the model learns to recognize that the supplied passages lack the required evidence and to rely on its internal knowledge.
+
+### Reasoning distillation
+
+GPT-5 receives the question, the sampled context, and the correct option when generating a training rationale. The instruction asks the teacher to identify what the question requires, quote relevant evidence when available, assess the answer options, and explain why the correct option follows. Supporting excerpts are reproduced verbatim between `<#begin_quote>` and `<#end_quote>`. When the context lacks supporting evidence, the rationale acknowledges its absence.
+
+### Supervised fine-tuning with LoRA
+
+We fine-tune Llama-3-8B with LoRA to generate the rationale followed by the answer. Given the instruction, question, and context, the model predicts the target sequence $$y_i=[r_i,a_i]$$. Completion-only masking excludes the prompt tokens from the loss:
+
+$$
+\mathcal{L}_i(\theta)
+= -\sum_{t=1}^{|y_i|}
+\log P_\theta(y_{i,t}\mid y_{i,<t},\mathcal{T},q_i,C_i).
+$$
+
+This objective trains the student to produce both the reasoning rationale and the final multiple-choice answer.
+
+## Experimental Setup
+
+### Evaluation metrics and models
+
+We use **Accuracy** as the primary metric and compute macro-averaged Precision, Recall, and F1 across the four answer options (A–D). Each option contributes equally to these macro averages. Llama-3-8B is the backbone for RAFT and the direct fine-tuning baseline. We evaluate both prompting baselines on Llama-3-8B, Llama-3-70B, and Gemma-2-9B.
+
+### Baselines
+
+- **Direct supervised fine-tuning with provided context (DSF).** Train Llama-3-8B to predict the correct option from the question and context, $$f(q,C) \rightarrow a$$. This ablation measures the contribution of training on reasoning rationales.
+- **Zero-Context CoT.** Prompt the model with the question and answer options to generate a rationale and select an option, $$f(q) \rightarrow (r,a)$$, using its internal knowledge.
+- **Provided-Context CoT.** Prompt the model with the question, answer options, and oracle-and-distractor context to generate a rationale and select an option, $$f(q,C) \rightarrow (r,a)$$. This zero-shot baseline measures how well the model uses the supplied evidence in the presence of distractors.
+
+### VMHQA dataset
+
+VMHQA provides native supporting evidence for each Vietnamese multiple-choice medical question. We use one of its supporting passages as the oracle document $$d_i^*$$ for each question. The dataset contains **9,056 questions**, with **8,049 for training** and **1,007 for testing**. The table reports counts and percentages by correct answer option within each split.
+
+| Correct answer | Train              | Test               | Total              |
+| -------------- | -----------------: | -----------------: | -----------------: |
+| Option A       | 2,696 (33.49%)     | 350 (34.76%)       | 3,046 (33.63%)     |
+| Option B       | 1,885 (23.42%)     | 231 (22.94%)       | 2,116 (23.37%)     |
+| Option C       | 1,861 (23.12%)     | 212 (21.05%)       | 2,073 (22.89%)     |
+| Option D       | 1,607 (19.97%)     | 214 (21.25%)       | 1,821 (20.11%)     |
+| **Total**      | **8,049 (100.0%)** | **1,007 (100.0%)** | **9,056 (100.0%)** |
+
+### Training and evaluation contexts
+{: #evaluation}
+
+For RAFT training, we sample two distractors from the native supporting passages of other questions and include the question’s own oracle with probability $$p=0.8$$. The distractors come from the same benchmark and share its clinical vocabulary.
+
+At test time, each context-based method receives the same three passages for a given question: one oracle and two sampled distractors. This fixed oracle-context protocol supplies the evidence directly so the evaluation measures how well models use that evidence independently of retrieval quality. Zero-Context CoT receives the question and answer options.
 
 ## Results
 
