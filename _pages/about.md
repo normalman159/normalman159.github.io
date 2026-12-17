@@ -58,17 +58,17 @@ og_image: /assets/img/profile.jpg
   </section>
 
   <section class="home-overview__section" aria-labelledby="home-work-title">
-    <div class="home-overview__section-heading flex flex-wrap mb-3">
+    <div class="home-overview__section-heading">
       <h2 id="home-work-title">Highlighted work</h2>
       <a href="{{ '/projects/' | relative_url }}">All projects</a>
     </div>
-    <div class="home-overview__projects grid">
-      <article class="home-overview__project site-card flex">
+    <div class="home-overview__projects">
+      <article class="home-overview__project site-card">
         <p class="home-overview__eyebrow">AI assistant · SEApp 2025 Encouragement Prize</p>
         <h3><a href="{{ '/projects/2_askuit/' | relative_url }}">AskUIT AI Academic Assistant</a></h3>
         <p>A multi-agent chatbot using hybrid-search RAG to answer questions about UIT academic procedures.</p>
       </article>
-      <article class="home-overview__project site-card flex">
+      <article class="home-overview__project site-card">
         <p class="home-overview__eyebrow">Algorithms · 150+ solutions</p>
         <h3><a href="{{ '/projects/1_project/' | relative_url }}">Competitive Programming Repository</a></h3>
         <p>A collection of C++ solutions and reusable templates across Codeforces, CSES, VNOI, and other platforms.</p>
@@ -78,14 +78,15 @@ og_image: /assets/img/profile.jpg
 
 {% assign homepage_news = site.news | sort: 'date' | reverse | slice: 0, 3 %}
 {% if homepage_news.size > 0 %}
+
 <section class="home-overview__section" aria-labelledby="home-news-title">
-<div class="home-overview__section-heading flex flex-wrap mb-3">
+<div class="home-overview__section-heading">
 <h2 id="home-news-title">Recent news</h2>
 <a href="{{ '/news/' | relative_url }}">All news</a>
 </div>
 <div class="home-overview__news">
 {% for news_item in homepage_news %}
-<article class="home-overview__news-item grid">
+<article class="home-overview__news-item">
 <time datetime="{{ news_item.date | date: '%Y-%m-%d' }}">{{ news_item.date | date: '%b %Y' }}</time>
 <div>
 <h3><a href="{{ news_item.url | relative_url }}">{{ news_item.title | default: news_item.home_summary | escape }}</a></h3>
@@ -102,7 +103,6 @@ og_image: /assets/img/profile.jpg
 </div>
 
 <section class="publication-index site-page" aria-labelledby="selected-works-title" markdown="0">
-  <link rel="stylesheet" href="{{ '/assets/css/site-shared.css' | relative_url | bust_file_cache }}">
   <link rel="stylesheet" href="{{ '/assets/css/publication-index.css' | relative_url | bust_file_cache }}">
   <script src="{{ '/assets/js/publication-index.js' | relative_url | bust_file_cache }}" type="module"></script>
   <header class="publication-index__header site-page-header flex flex-wrap">
