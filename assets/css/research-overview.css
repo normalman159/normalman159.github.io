@@ -32,11 +32,13 @@
 }
 
 .research-overview .research-overview__directions {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
 .research-overview .research-overview__directions article {
+  display: flex;
   flex-direction: column;
   gap: 0.55rem;
 }
@@ -58,6 +60,7 @@
 }
 
 .research-overview .research-overview__work article {
+  display: grid;
   gap: 0.35rem;
   margin-top: 0;
   padding: 0.75rem 0;
