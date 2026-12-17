@@ -6,52 +6,79 @@ layout: default
 <script src="{{ '/assets/js/publication-project.js' | relative_url | bust_file_cache }}" defer></script>
 
 <div class="publication-project site-page">
+  {% assign paper_url = page.paper_url | default: '' %}
+  {% assign citation_key = page.citation.key | default: '' %}
+  {% assign doi = page.citation.doi | default: '' | strip %}
+  {% if paper_url == empty and doi != empty %}
+    {% assign paper_url = doi | prepend: 'https://doi.org/' %}
+  {% endif %}
+  {% assign abstract = page.abstract | default: page.description %}
   <header class="publication-header">
     <a class="publication-nav block" href="{{ '/publications/' | relative_url }}">← Back to Publications</a>
     <h1 class="publication-title">{{ page.title | escape }}</h1>
     {% assign has_equal_contribution = false %}
-    <ul class="publication-authors site-list-reset flex flex-wrap" role="list" aria-label="Authors">
-      {% for author in page.authors %}
-        {% assign author_name = author.name | default: author %}
-        <li>
-          {%- if author.url -%}
-            <a href="{{ author.url | relative_url }}">{{ author_name | escape }}</a>
-          {%- else -%}
-            {{ author_name | escape }}
-          {%- endif -%}
-          {%- if author.equal_contribution == true -%}
-            {%- assign has_equal_contribution = true -%}
-            <sup aria-label="Equal contribution">*</sup>
-          {%- endif -%}
-          {%- unless forloop.last -%}
-            <span class="publication-author-separator" aria-hidden="true">,</span>
-          {%- endunless -%}
-        </li>
-      {% endfor %}
-    </ul>
+    {% if page.authors and page.authors.size > 0 %}
+      <ul class="publication-authors site-list-reset flex flex-wrap" role="list" aria-label="Authors">
+        {% for author in page.authors %}
+          {% assign author_name = author.name | default: author %}
+          <li>
+            {%- if author.url -%}
+              <a href="{{ author.url | relative_url }}">{{ author_name | escape }}</a>
+            {%- else -%}
+              {{ author_name | escape }}
+            {%- endif -%}
+            {%- if author.equal_contribution == true -%}
+              {%- assign has_equal_contribution = true -%}
+              <sup aria-label="Equal contribution">*</sup>
+            {%- endif -%}
+            {%- unless forloop.last -%}
+              <span class="publication-author-separator" aria-hidden="true">,</span>
+            {%- endunless -%}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
     {% for affiliation in page.affiliations %}
       <p class="publication-affiliation">{{ affiliation | escape }}</p>
     {% endfor %}
-    <p class="publication-venue">{{ page.venue | escape }}</p>
+    {% if page.venue and page.venue != blank %}
+      <p class="publication-venue">{{ page.venue | escape }}</p>
+    {% endif %}
     {% if has_equal_contribution %}
       <p class="publication-equal-contribution"><sup aria-hidden="true">*</sup>Indicates Equal Contribution</p>
     {% endif %}
-    <div class="publication-links flex flex-wrap" aria-label="Paper resources" role="group">
-      <a class="publication-action site-btn site-btn--outline" href="https://doi.org/{{ page.citation.doi | escape }}">Paper</a>
-      {% for resource in page.resources %}
-        {% if resource.url and resource.label %}
-          <a class="publication-action site-btn site-btn--outline" href="{{ resource.url | relative_url }}">{{ resource.label | escape }}</a>
+    {% if paper_url != empty or page.resources.size > 0 or citation_key != empty %}
+      <div class="publication-links flex flex-wrap" aria-label="Paper resources" role="group">
+        {% if paper_url != empty %}
+          <a class="publication-action site-btn site-btn--outline" href="{{ paper_url | relative_url | escape }}">Paper</a>
         {% endif %}
-      {% endfor %}
-      <a class="publication-action site-btn site-btn--outline" href="#bibtex">Cite</a>
-    </div>
+        {% for resource in page.resources %}
+          {% if resource.url and resource.url != blank and resource.label and resource.label != blank %}
+            <a class="publication-action site-btn site-btn--outline" href="{{ resource.url | relative_url | escape }}">
+              {{- resource.label | escape -}}
+            </a>
+          {% endif %}
+        {% endfor %}
+        {% if citation_key != empty %}
+          <a class="publication-action site-btn site-btn--outline" href="#bibtex">Cite</a>
+        {% endif %}
+      </div>
+    {% endif %}
   </header>
 
   {% if page.teaser_image or page.teaser_video %}
     <figure class="publication-teaser">
       {% if page.teaser_video %}
-        <video controls playsinline preload="metadata"{% if page.teaser_poster %} poster="{{ page.teaser_poster | relative_url }}"{% endif %}>
-          <source src="{{ page.teaser_video | relative_url }}" type="video/mp4">
+        <video
+          src="{{ page.teaser_video | relative_url | escape }}"
+          controls
+          playsinline
+          preload="metadata"
+          {% if page.teaser_poster %}
+            poster="{{ page.teaser_poster | relative_url | escape }}"
+          {% endif %}
+        >
+          <a href="{{ page.teaser_video | relative_url | escape }}">Open teaser video</a>
         </video>
       {% else %}
         <img src="{{ page.teaser_image | relative_url }}" alt="{{ page.teaser_alt | default: page.title | escape }}" fetchpriority="high">
@@ -62,10 +89,10 @@ layout: default
     </figure>
   {% endif %}
 
-  {% if page.description %}
+  {% if abstract and abstract != blank %}
     <section class="publication-abstract" aria-labelledby="publication-abstract-title">
       <h2 id="publication-abstract-title" class="publication-section-title">Abstract</h2>
-      <p>{{ page.description | escape }}</p>
+      {{ abstract | markdownify }}
     </section>
   {% endif %}
 
@@ -73,22 +100,28 @@ layout: default
     {{ content }}
   </article>
 
-  <section class="publication-citation site-divider" id="bibtex" aria-labelledby="bibtex-heading">
-    <div class="publication-citation-header flex">
-      <h2 id="bibtex-heading">BibTeX</h2>
-      <button class="publication-action site-btn site-btn--outline" type="button" data-copy-bibtex hidden>Copy BibTeX</button>
-    </div>
-    <pre><code id="bibtex-code">@inproceedings{ {{- page.citation.key }},
-  title     = { {{- page.title | escape -}} },
-  author    = { {{- page.citation.authors | escape -}} },
-  booktitle = { {{- page.citation.booktitle | escape -}} },
-  year      = { {{- page.citation.year -}} },
-  pages     = { {{- page.citation.pages -}} },
-  publisher = { {{- page.citation.publisher | escape -}} },
-  doi       = { {{- page.citation.doi -}} }
+  {% if citation_key != empty %}
+    {% assign citation_fields = 'booktitle,journal,year,volume,number,pages,publisher,doi,url,note' | split: ',' %}
+    <section class="publication-citation site-divider" id="bibtex" aria-labelledby="bibtex-heading">
+      <div class="publication-citation-header flex">
+        <h2 id="bibtex-heading">BibTeX</h2>
+        <button class="publication-action site-btn site-btn--outline" type="button" data-copy-bibtex hidden>Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex-code">@{{ page.citation.type | default: 'inproceedings' | escape }}{ {{- citation_key | escape }},
+  title = { {{- page.title | escape -}} }
+  {%- if page.citation.authors and page.citation.authors != blank -%},
+  author = { {{- page.citation.authors | escape -}} }
+  {%- endif -%}
+  {%- for field in citation_fields -%}
+    {%- assign value = page.citation[field] -%}
+    {%- if value and value != blank -%},
+  {{ field }} = { {{- value | escape -}} }
+    {%- endif -%}
+  {%- endfor %}
 }</code></pre>
-    <p class="publication-copy-status" role="status"></p>
-  </section>
+      <p class="publication-copy-status" role="status"></p>
+    </section>
+  {% endif %}
 
   <p class="publication-attribution">
     Page design adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> under
