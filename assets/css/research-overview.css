@@ -43,8 +43,7 @@
   gap: 0.55rem;
 }
 
-.research-overview .research-overview__directions p,
-.research-overview .research-overview__work p {
+.research-overview .research-overview__directions p {
   margin: 0;
 }
 
@@ -53,17 +52,9 @@
   margin-top: auto;
 }
 
-.research-overview .research-overview__methods,
-.research-overview .research-overview__venue {
+.research-overview .research-overview__methods {
   font-size: 0.875rem;
   font-weight: 500;
-}
-
-.research-overview .research-overview__work article {
-  display: grid;
-  gap: 0.35rem;
-  margin-top: 0;
-  padding: 0.75rem 0;
 }
 
 @media (min-width: 900px) {

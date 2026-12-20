@@ -51,12 +51,6 @@
   border-color: var(--site-btn-border, currentColor);
 }
 
-.site-btn--primary {
-  border-color: var(--global-theme-color);
-  background: var(--global-theme-color);
-  color: var(--global-bg-color);
-}
-
 .site-btn[hidden] {
   display: none;
 }
@@ -75,7 +69,7 @@
   font-size: 0.9rem;
 }
 
-:where(.site-divider-list) > * + *,
+
 :where(.site-divider-item) + .site-divider-item,
 :where(.site-divider) {
   margin-top: var(--site-divider-margin, var(--site-space-section));
