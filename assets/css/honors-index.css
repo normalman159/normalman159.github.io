@@ -1,0 +1,108 @@
+.honors-index {
+  color: var(--global-text-color);
+  --site-header-padding: 1.25rem;
+  --site-card-padding: 0.95rem 1.1rem;
+  --site-link-decoration: none;
+}
+
+.honors-index .honors-index__header h1 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.honors-index .honors-index__header p {
+  max-width: 67ch;
+  margin: 0.65rem 0 0;
+  font-size: 1.0625rem;
+}
+
+.honors-index .honors-index__section {
+  margin-top: var(--site-space-section);
+}
+
+.honors-index .honors-index__section > h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.honors-index .honors-index__year {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  --site-divider-margin: 1.1rem;
+  --site-divider-padding: 1.1rem;
+}
+
+.honors-index .honors-index__year:first-child {
+  margin-top: 0;
+  padding-top: 0.5rem;
+  border-top: 0;
+}
+
+.honors-index .honors-index__year h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.honors-index .honors-index__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.honors-index .honors-index__item + .honors-index__item {
+  margin-top: 0.7rem;
+}
+
+.honors-index .honors-index__item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+}
+
+.honors-index .honors-index__title {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.honors-index .honors-index__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.honors-index .honors-index__link:hover {
+  text-decoration: underline;
+}
+
+.honors-index .honors-index__date {
+  flex-shrink: 0;
+  color: var(--global-text-color);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.honors-index .honors-index__meta {
+  flex-basis: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+@media (max-width: 575px) {
+  .honors-index .honors-index__year {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .honors-index .honors-index__item {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}

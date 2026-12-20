@@ -12,6 +12,11 @@ authors:
 affiliations:
   - University of Information Technology, Vietnam National University Ho Chi Minh City
 venue: 2026 International Conference on Multimedia Analysis and Pattern Recognition (MAPR).
+resources:
+  - label: Slide
+    url: https://drive.google.com/file/d/1H4KxhlO67FM8jUaFpg5ueok81UVL6ueG/view?usp=sharing
+  - label: Poster
+    url: https://drive.google.com/file/d/1iCxNSzCgQhHJ3V532KdEb4PDFi4vSLxv/view?usp=sharing
 citation:
   key: nhan2026retrieval
   authors: Nhan, Tran Phuoc Thanh and Huynh, Nguyen Phu and Truong, Truong Quoc and Thin, Dang Van

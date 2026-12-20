@@ -1,0 +1,44 @@
+# Data for the /honors/ page (_pages/honors.md).
+# Within each year, items are displayed in the order listed below.
+# Optional `link` adds a link next to an item (`url` accepts internal paths like /projects/... or full URLs).
+
+awards:
+  - title: "1st Place — DeSegMa-IT Shared Task (Subtask A: MGT Detection) @ EVALITA 2026"
+    date: 2026-02
+    link:
+      label: Read announcement
+      url: /news/announcement_desegma2026/
+  - title: "3rd Place — DeSegMa-IT Shared Task (Subtask B: Boundary Detection) @ EVALITA 2026"
+    date: 2026-02
+    link:
+      label: Read announcement
+      url: /news/announcement_desegma2026/
+  - title: "Encouragement Prize, SEApp 2025"
+    date: 2025-12
+    link:
+      label: View project
+      url: /projects/2_askuit/
+  - title: "Fourth Prize, YouthOn Hackathon"
+    date: 2024-12
+  - title: "First Prize, Danang's Computer Science Competition"
+    date: 2024-05
+  - title: "Third Prize (Bronze Medal), 5th Informatics Olympiad in the Central Region and Highlands"
+    date: 2024-03
+  - title: "Third Prize, HueICT Challenge"
+    date: 2024-03
+  - title: "First Runner-up, YouthOn Hackathon"
+    date: 2023-12
+  - title: "First Prize, Innovation for Education Hackathon (IFE)"
+    date: 2022-12
+
+academic_honors:
+  - title: "Academic Excellence Award & Scholarship – Semester 1, 2024–2025 (Top 6%)"
+    institution: "University of Information Technology, Vietnam National University"
+    date: 2024-12
+  - title: "Academic Excellence Award & Scholarship – Semester 2, 2024–2025 (Top 6%)"
+    institution: "University of Information Technology, Vietnam National University"
+    date: 2025-05
+  - title: "Mitsubishi UFJ Scholarship for Academic and Research Excellence"
+    institution: "Mitsubishi UFJ Foundation"
+    date: 2026-11
+  

@@ -43,4 +43,4 @@ Competitve-Programming/
 └── Wecode - UIT/          # University practice assignments
 ```
 
-See [Awards on my CV]({{ '/cv/' | relative_url }}#awards) for competition results.
+See [Honors]({{ '/honors/' | relative_url }}) for competition results.

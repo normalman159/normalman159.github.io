@@ -5,7 +5,6 @@ const pages = [
   { path: "/", id: "home" },
   { path: "/projects/", id: "projects" },
   { path: "/publications/", id: "publications" },
-  { path: "/cv/", id: "cv" },
   { path: "/repositories/", id: "repositories" },
 ];
 
