@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-description: Homepage of Tran Phuoc Thanh Nhan - NLP, Generative AI, RAG, and Multi-Agent Systems researcher at UIT VNU-HCM.
+description: Homepage of Tran Phuoc Thanh Nhan — Computer Science student at UIT, VNU-HCM researching retrieval-augmented reasoning, efficient LLM adaptation, and multi-agent systems.
 subtitle: <a href='https://en.uit.edu.vn/'>University of Information Technology - Vietnam National University Ho Chi Minh City</a>.
 
 profile:
@@ -27,22 +27,27 @@ og_image: /assets/img/profile.jpg
 
   <section class="home-overview__intro" aria-labelledby="home-intro-title">
     <h2 id="home-intro-title">About</h2>
-    <p>I am a Computer Science undergraduate researcher at the University of Information Technology (UIT), Vietnam National University Ho Chi Minh City, working with Dr. Dang Van Thin. My work focuses on NLP, generative AI, retrieval-augmented generation, and multi-agent systems. I also lead the AI Team (Gen 6) at Google Developer Group on Campus - UIT.</p>
+    <p>Thank you for visiting! I'm Nhan (published as <strong>Tran Phuoc Thanh Nhan</strong>), a Computer Science undergraduate at the University of Information Technology (UIT), VNU-HCM, conducting research advised by <strong>Dr. Dang Van Thin</strong>.</p>
+    <p>My research focuses on retrieval-augmented reasoning, efficient model adaptation, and multi-agent coordination for reliable, applied NLP—with a focus on evidence grounding, reasoning distillation, and domain-specific or low-resource settings. Alongside research, I lead the AI Team (Gen 6) at Google Developer Group on Campus – UIT.</p>
+    <p>Please contact me via {% if site.data.socials.email %}<a href="mailto:{{ site.data.socials.email | escape }}">email</a>{% else %}email{% endif %} for collaborations!</p>
     <nav class="home-overview__actions flex flex-wrap mt-4" aria-label="Explore my work">
-      <a class="home-overview__action site-btn site-btn--outline home-overview__action--primary site-btn--primary" href="{{ '/research/' | relative_url }}">Research</a>
+      <a class="home-overview__action site-btn site-btn--outline" href="{{ '/research/' | relative_url }}">Research</a>
       <a class="home-overview__action site-btn site-btn--outline" href="{{ '/publications/' | relative_url }}">Publications</a>
       <a class="home-overview__action site-btn site-btn--outline" href="{{ '/projects/' | relative_url }}">Projects</a>
-      <a class="home-overview__action site-btn site-btn--outline" href="{{ '/cv/' | relative_url }}">CV</a>
+      <a class="home-overview__action site-btn site-btn--outline" href="{{ '/honors/' | relative_url }}">Honors</a>
     </nav>
   </section>
 
   <section class="home-overview__section" aria-labelledby="home-focus-title">
-    <h2 id="home-focus-title">Research interests</h2>
+    <div class="home-overview__section-heading">
+      <h2 id="home-focus-title">Research directions</h2>
+      <a href="{{ '/research/' | relative_url }}">Overview</a>
+    </div>
     <ul class="home-overview__topics site-list-reset flex flex-wrap">
-      <li class="site-pill">Natural Language Processing &amp; Generative AI</li>
-      <li class="site-pill">Retrieval-Augmented Generation</li>
-      <li class="site-pill">Multi-Agent Systems</li>
-      <li class="site-pill">LLM fine-tuning (LoRA)</li>
+      <li class="site-pill">Retrieval-Augmented Generation &amp; Grounding</li>
+      <li class="site-pill">Reasoning Distillation &amp; LoRA Fine-Tuning</li>
+      <li class="site-pill">Multi-Agent AI Systems</li>
+      <li class="site-pill">Domain-Specific &amp; Vietnamese NLP</li>
     </ul>
   </section>
 
@@ -50,7 +55,7 @@ og_image: /assets/img/profile.jpg
     <div>
       <p class="home-overview__eyebrow">Availability</p>
       <h2 id="home-internship-title">Seeking an AI or Software Engineering internship</h2>
-      <p>Available from December 2026 (Term 2), with interests in NLP, Generative AI, RAG, Multi-Agent Systems, and LLM fine-tuning.</p>
+      <p>Available from December 2026 (Term 2), focusing on RAG, efficient LLM adaptation, multi-agent workflows, and applied NLP systems.</p>
     </div>
     {% if site.data.socials.email %}
       <a class="home-overview__contact site-btn site-btn--outline" href="mailto:{{ site.data.socials.email | escape }}">Get in touch</a>
@@ -78,26 +83,25 @@ og_image: /assets/img/profile.jpg
 
 {% assign homepage_news = site.news | sort: 'date' | reverse | slice: 0, 3 %}
 {% if homepage_news.size > 0 %}
-
-<section class="home-overview__section" aria-labelledby="home-news-title">
-<div class="home-overview__section-heading">
-<h2 id="home-news-title">Recent news</h2>
-<a href="{{ '/news/' | relative_url }}">All news</a>
-</div>
-<div class="home-overview__news">
-{% for news_item in homepage_news %}
-<article class="home-overview__news-item">
-<time datetime="{{ news_item.date | date: '%Y-%m-%d' }}">{{ news_item.date | date: '%b %Y' }}</time>
-<div>
-<h3><a href="{{ news_item.url | relative_url }}">{{ news_item.title | default: news_item.home_summary | escape }}</a></h3>
-{% if news_item.home_summary %}
-<p>{{ news_item.home_summary | escape }}</p>
-{% endif %}
-</div>
-</article>
-{% endfor %}
-</div>
-</section>
+  <section class="home-overview__section" aria-labelledby="home-news-title">
+    <div class="home-overview__section-heading">
+      <h2 id="home-news-title">Recent news</h2>
+      <a href="{{ '/news/' | relative_url }}">All news</a>
+    </div>
+    <div class="home-overview__news">
+      {% for news_item in homepage_news %}
+        <article class="home-overview__news-item">
+          <time datetime="{{ news_item.date | date: '%Y-%m-%d' }}">{{ news_item.date | date: '%b %Y' }}</time>
+          <div>
+            <h3><a href="{{ news_item.url | relative_url }}">{{ news_item.title | default: news_item.home_summary | escape }}</a></h3>
+            {% if news_item.home_summary %}
+              <p>{{ news_item.home_summary | escape }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
 {% endif %}
 
 </div>
