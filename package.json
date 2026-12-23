@@ -6,8 +6,9 @@
     "test:visual:update": "playwright test --config test/visual/playwright.config.js --update-snapshots"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.1",
-    "@shopify/prettier-plugin-liquid": "^1.10.0",
-    "prettier": "^3.8.0"
+    "@playwright/test": "^1.66.1",
+    "@shopify/prettier-plugin-liquid": "^1.11.9",
+    "prettier": "^3.10.3",
+    "purgecss": "9.1.0"
   }
 }

@@ -38,11 +38,12 @@ jobs:
         with:
           python-version: "3.13"
           cache: "pip"
+          cache-dependency-path: requirements-build.txt
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "latest"
+          node-version: "24"
           cache: "npm"
 
       - name: Install system dependencies
@@ -52,7 +53,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip3 install --upgrade nbconvert
+          python -m pip install -r requirements-build.txt
 
       - name: Install Node.js dependencies
         run: npm ci
