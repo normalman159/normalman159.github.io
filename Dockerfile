@@ -20,6 +20,7 @@ LABEL authors="Amir Pourmand,George Araújo" \
 #     useradd -u $USERID -m -g $GROUPNAME $USERNAME
 
 # install system dependencies
+COPY requirements-build.txt /tmp/requirements-build.txt
 RUN apt-get update -y && \
     apt-get install -y --no-install-recommends \
         build-essential \
@@ -32,7 +33,7 @@ RUN apt-get update -y && \
         procps \
         python3-pip \
         zlib1g-dev && \
-    pip --no-cache-dir install --upgrade --break-system-packages nbconvert
+    pip --no-cache-dir install --break-system-packages -r /tmp/requirements-build.txt
 
 # clean up
 RUN apt-get clean && \
