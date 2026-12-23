@@ -23,6 +23,11 @@
   overflow-wrap: anywhere;
 }
 
+:where(.site-page) :focus-visible {
+  outline: var(--site-focus-outline);
+  outline-offset: 3px;
+}
+
 :where(.site-page-header) {
   padding-bottom: var(--site-header-padding, 1.25rem);
   border-bottom: 1px solid var(--global-divider-color);

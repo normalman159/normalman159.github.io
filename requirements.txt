@@ -1,4 +1,4 @@
-nbconvert
-pyyaml
-rendercv[full]
-scholarly
+-r requirements-build.txt
+PyYAML==6.0.5
+rendercv[full]==2.8
+scholarly==1.7.11
